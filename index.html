@@ -548,7 +548,7 @@
       width: 100%;
       border-collapse: collapse;
       font-size: 13px;
-      min-width: 760px;
+      min-width: 880px;
     }
 
     table.eval-table th,
@@ -570,6 +570,33 @@
 
     table.eval-table tr:last-child td {
       border-bottom: none;
+    }
+
+    /* Onboarding Registration Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(3, 7, 14, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 470px;
+      background: var(--card);
+      border: 1px solid var(--gold-border);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
     }
 
     /* Toast notification */
@@ -604,6 +631,32 @@
   </style>
 </head>
 <body>
+  <!-- ШӘКІРТ ТІРКЕЛУ / АКАУНТ МОДАЛЬДЫ ТЕРЕЗЕСІ -->
+  <div class="modal-backdrop" id="studentRegisterModal" role="dialog" aria-modal="true" aria-labelledby="regModalTitle">
+    <div class="modal-card">
+      <div class="section-eyebrow">MIRACLE TRADING ACADEMY · ШӘКІРТ АКАУНТЫ</div>
+      <h2 class="section-title" id="regModalTitle">Шәкірт ретінде тіркелу</h2>
+      <p class="section-sub mb-3">
+        Толық аты-жөніңді жаз — акаунтың ашылады, ал сенің әр сабақ, тест, күй және тәртіп нәтижең тәлімгер кестесінде автоматты шығып тұрады.
+      </p>
+
+      <div class="field">
+        <label>Толық аты-жөнің (міндетті)</label>
+        <input type="text" id="regFullName" placeholder="Мысалы: Нұрсұлтан Серікұлы" />
+      </div>
+
+      <div class="field">
+        <label>Телефон / Telegram / Email (міндетті емес)</label>
+        <input type="text" id="regContact" placeholder="Мысалы: @nursultan_trade немесе +7 701..." />
+      </div>
+
+      <div class="flex-between mt-3">
+        <button class="btn btn-emerald" id="submitStudentRegBtn">✓ Тіркелу және бастау</button>
+        <button class="btn btn-sm btn-ghost" id="closeStudentRegBtn">Кейінірек</button>
+      </div>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="container">
       <div class="header-top">
@@ -623,6 +676,7 @@
           <div class="student-select-wrap">
             <span class="muted">Шәкірт:</span>
             <select id="activeStudentSelect" aria-label="Шәкірт таңдау"></select>
+            <button type="button" class="btn btn-sm btn-emerald" id="openRegisterModalBtn">+ Тіркелу</button>
           </div>
           <div class="date-box">
             <span class="muted">Күні:</span>
@@ -972,4 +1026,116 @@
             <label>Бүгінгі басты сабақ / түйін</label>
             <textarea id="eveningSummaryInput" placeholder="Бүгін қандай тәртіпті сақтадың, нені жақсартуға болады?"></textarea>
           </div>
-          <button class="btn" id="saveEveningSummaryBtn
+          <button class="btn" id="saveEveningSummaryBtn">Қорытындыны сақтау</button>
+        </div>
+
+        <div class="card">
+          <div class="section-eyebrow">МАРАПАТТАР ШКАЛАСЫ</div>
+          <h2 class="section-title mb-3">Ашылған марапаттар</h2>
+          <div id="awardsGrid" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-eyebrow">БОНУС САБАҚТАР ЖӘНЕ КІТАПШАЛАР</div>
+        <h2 class="section-title mb-3">Бонус материалдар &amp; Трейдер кітапшалары</h2>
+        <div class="grid-2" id="bonusesGrid"></div>
+      </div>
+    </section>
+
+    <!-- 7. ТӘЛІМГЕР БӨЛІМІ (PIN: 2026) -->
+    <section id="tab-mentor" class="tab-panel">
+      <!-- PIN LOCK -->
+      <div class="card" id="mentorLockCard" style="max-width:460px; margin:20px auto;">
+        <div class="section-eyebrow">ТӘЛІМГЕР ДОСТУПЫ · PIN ҚОРҒАУЫ</div>
+        <h2 class="section-title">Тәлімгер бөліміне кіру</h2>
+        <p class="section-sub mb-3">
+          Шәкірттердің бағалау шкаласы кестесін көру және сабақ, тест, медитация, техника, бонус сабақ пен кітапшаларды қосу үшін PIN-кодты енгізіңіз.
+        </p>
+        <div class="field">
+          <label>Тәлімгер PIN-коды</label>
+          <input type="password" id="mentorPinInput" placeholder="PIN-кодты енгізіңіз (2026)" />
+        </div>
+        <button class="btn" id="unlockMentorBtn">🔓 Кіру</button>
+        <p class="muted mt-2" style="font-size:12px;" id="mentorPinError"></p>
+      </div>
+
+      <!-- UNLOCKED MENTOR WORKSPACE -->
+      <div id="mentorWorkspace" style="display:none;">
+        <div class="card mb-4">
+          <div class="flex-between">
+            <div>
+              <div class="section-eyebrow">ТЕК ТӘЛІМГЕРГЕ АРНАЛҒАН КЕСТЕ</div>
+              <h2 class="section-title">Тіркелген Шәкірттердің Автоматты Бағалау Шкаласы Кестесі</h2>
+              <p class="section-sub">
+                Сілтеме арқылы тіркелген әр шәкірттің толық аты-жөні, байланысы, тапсырма/тест орындауы, 60-30-10 шкаласы және жалпы бағалау % осында автоматты шығады.
+              </p>
+            </div>
+            <div class="flex-gap">
+              <button class="btn btn-sm btn-emerald" id="copyInviteLinkBtn">🔗 Шәкірт сілтемесін көшіру</button>
+              <button class="btn btn-sm btn-ghost" id="lockMentorBtn">🔒 Шығу / Жабу</button>
+            </div>
+          </div>
+
+          <div class="table-wrap mt-3">
+            <table class="eval-table">
+              <thead>
+                <tr>
+                  <th>Шәкірт аты-жөні &amp; Байланыс</th>
+                  <th>Тапсырма &amp; Тест күйі</th>
+                  <th>60% / 30% / 10% Шкаласы</th>
+                  <th>Сабақ тапсырмасы (10% үлес)</th>
+                  <th>Жалпы бағалау %</th>
+                  <th>Тәлімгер түзетуі</th>
+                </tr>
+              </thead>
+              <tbody id="mentorEvalTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="card-elevated mt-3">
+            <strong style="font-size:13px; color:var(--gold-bright);">+ Жаңа шәкірт қатарын қолмен қосу</strong>
+            <div class="grid-3 mt-2" style="gap:10px;">
+              <input type="text" id="newStudentName" placeholder="Шәкірт аты-жөні (мысалы: Айбек С.)" />
+              <input type="number" id="newStudent103060" min="0" max="90" value="60" placeholder="10-30-60 ұпайы (0-90)" />
+              <button class="btn btn-sm" id="addStudentRowBtn">+ Толтыру / Шәкірт қосу</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ТОЛЫҚТЫРУ ФОРМАЛАРЫ -->
+        <div class="grid-2">
+          <!-- 1. Сабақ + Видео + Аудио + Тапсырмалар + Тест -->
+          <div class="card">
+            <div class="section-eyebrow">1. САБАҚТАР БӨЛІМІН ТОЛЫҚТЫРУ</div>
+            <h3 style="font-size:16px; font-weight:800; margin-bottom:10px;">Жаңа сабақ (Видео, Аудио, Тапсырма, Тест)</h3>
+
+            <div class="field">
+              <label>Сабақ атауы</label>
+              <input type="text" id="mLesTitle" placeholder="Мысалы: 3-сабақ — Ликвидтілік және ТП1-ТП4 есебі" />
+            </div>
+            <div class="field">
+              <label>Видео сілтеме (YouTube / Vimeo / MP4)</label>
+              <input type="text" id="mLesVideo" placeholder="https://www.youtube.com/watch?v=... немесе MP4 URL" />
+            </div>
+            <div class="field">
+              <label>Сабақ аудио сілтемесі немесе файл (MP3/WAV)</label>
+              <input type="text" id="mLesAudioUrl" placeholder="Аудио сілтеме (міндетті емес)" />
+              <input type="file" id="mLesAudioFile" accept="audio/*" class="mt-2" />
+            </div>
+            <div class="field">
+              <label>Тапсырмалар (әр тапсырманы жаңа жолға жаз)</label>
+              <textarea id="mLesTasks" placeholder="Графиктегі құрылымды белгіле&#10;Тәуекел есебін журналға жаз"></textarea>
+            </div>
+            <div class="field">
+              <label>Тест сұрағы</label>
+              <input type="text" id="mQuizQuestion" placeholder="Мысалы: Стоп-лосс қай кезде қойылады?" />
+            </div>
+            <div class="grid-2" style="gap:8px;">
+              <div class="field">
+                <label>Нұсқа 1</label>
+                <input type="text" id="mQuizOpt0" placeholder="Кірер алдында" />
+              </div>
+              <div class="field">
+                <label>Нұсқа 2</label>
+                <input type
