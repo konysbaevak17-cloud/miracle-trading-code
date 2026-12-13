@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MIRACLE TRADING — Сабақтар, Медитация және Трейдер Психологиясы</title>
+  <title>MIRACLE TRADING — 10-30-60, Сабақтар, Медитация және Психология</title>
   <style>
     :root {
       --bg: #0b0f17;
@@ -13,7 +13,6 @@
       --muted: #9aa7bd;
       --gold: #d4af37;
       --gold-soft: rgba(212, 175, 55, 0.14);
-      --green: #22c55e;
       --border: rgba(255, 255, 255, 0.09);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -184,11 +183,12 @@
         <div class="brand-badge">MT</div>
         <div>
           <h1>MIRACLE TRADING</h1>
-          <p>Сабақтар, Медитация, Тыныс алу және Трейдер Психологиясы</p>
+          <p>10-30-60, Сабақтар, Медитация, Тыныс алу және Психология</p>
         </div>
       </div>
       <nav id="nav">
-        <button class="nav-btn active" data-tab="lessons">Сабақтар</button>
+        <button class="nav-btn active" data-tab="rule103060">10-30-60</button>
+        <button class="nav-btn" data-tab="lessons">Сабақтар</button>
         <button class="nav-btn" data-tab="meditation">Медитация</button>
         <button class="nav-btn" data-tab="breathing">Тыныс алу</button>
         <button class="nav-btn" data-tab="techniques">Техникалар</button>
@@ -200,8 +200,17 @@
   <main class="wrap">
     <div id="toast" class="status-note"></div>
 
+    <!-- 10-30-60 БӨЛІМІ -->
+    <section id="rule103060" class="section active">
+      <div class="hero">
+        <h2 id="r103060Title">10-30-60 Жүйесі және Тәртіп Құрылымы</h2>
+        <p id="r103060Desc">Алдыңғы бөлімдегі 10-30-60 құрылымы сақталды. Қажет болса, төмендегі карталарды өз мәтініңмен немесе Тәлімгер бөлімінен толықтыра аласың.</p>
+      </div>
+      <div id="rule103060List" class="grid"></div>
+    </section>
+
     <!-- САБАҚТАР -->
-    <section id="lessons" class="section active">
+    <section id="lessons" class="section">
       <div class="hero">
         <h2>Сабақтар және Тапсырмалар</h2>
         <p>Видео сабақтарды қарап, әр сабақтың тапсырмаларын белгілеп отыр. Жаңа сабақ пен тапсырмаларды Тәлімгер бөлімінен үнемі қосуға болады.</p>
@@ -267,10 +276,24 @@
     <section id="mentor" class="section">
       <div class="hero">
         <h2>Тәлімгер бөлімі — Толықтыру және Жаңарту</h2>
-        <p>Жаңа медитация (өз дауысыңмен аудио жүктеу), психология техникасы, тыныс алу жаттығуы және сабақ/тапсырмалар қос.</p>
+        <p>10-30-60 бөлімін түзету, жаңа медитация (өз дауысыңмен аудио жүктеу), психология техникасы, тыныс алу жаттығуы және сабақ/тапсырмалар қосу.</p>
       </div>
 
       <div class="form-grid">
+        <!-- 0. 10-30-60 картасын қосу/өңдеу -->
+        <div class="card">
+          <h3>0. 10-30-60 бөліміне карта қосу</h3>
+          <div class="field">
+            <label>Кезең / Атауы (мысалы: 10 минут / 30 минут / 60 минут)</label>
+            <input id="rStage" placeholder="Мысалы: 10 минут — Дайындық және нарық шолуы" />
+          </div>
+          <div class="field">
+            <label>Мазмұны / Ережесі</label>
+            <textarea id="rBody" placeholder="Осы кезеңде не істеледі, қандай тәртіп сақталады..."></textarea>
+          </div>
+          <button class="btn" id="addRuleBtn">+ Толтыру / 10-30-60 картасын қосу</button>
+        </div>
+
         <!-- 1. Медитация қосу -->
         <div class="card">
           <h3>1. Медитация қосу</h3>
@@ -363,9 +386,26 @@
   </main>
 
   <script>
-    const STORAGE_KEY = "miracle_trading_hub_v1";
+    const STORAGE_KEY = "miracle_trading_hub_v2";
 
     const defaultData = {
+      rule103060: [
+        {
+          id: "r1",
+          stage: "10 минут — Фокус және тыныштық",
+          body: "Графикке кірмес бұрын 10 минут тыныс алу, медитация және тәуекел ережесін еске түсіру."
+        },
+        {
+          id: "r2",
+          stage: "30 минут — Талдау және сетап күту",
+          body: "Негізгі деңгейлерді, ликвидтілік пен құрылымды бақылап, тек жоспардағы сапалы нүктені күту."
+        },
+        {
+          id: "r3",
+          stage: "60 минут — Сессия тәртібі және қорытынды",
+          body: "Позицияны басқару (стопты шығынсыздыққа жылжыту, жартылай жабу) және сессия нәтижесін сабырмен тіркеу."
+        }
+      ],
       lessons: [
         {
           id: "l1",
@@ -457,7 +497,6 @@
       setTimeout(() => { el.style.display = "none"; }, 3000);
     }
 
-    // Навигация
     document.querySelectorAll(".nav-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
@@ -466,6 +505,19 @@
         document.getElementById(btn.dataset.tab).classList.add("active");
       });
     });
+
+    function render103060() {
+      const box = document.getElementById("rule103060List");
+      box.innerHTML = state.rule103060.map(item => `
+        <div class="card">
+          <div class="card-top">
+            <h3>${item.stage}</h3>
+            <span class="pill">10-30-60</span>
+          </div>
+          <p style="white-space:pre-line; font-size:13px; color:#d7e0ee;">${item.body}</p>
+        </div>
+      `).join("");
+    }
 
     function toEmbedUrl(url) {
       if (!url) return "";
@@ -510,7 +562,6 @@
       saveState();
     };
 
-    // Медитация және дауыс
     let currentMed = state.meditations[0] || null;
     let timerInterval = null;
     let remainingSec = 0;
@@ -593,7 +644,6 @@
       document.getElementById("playBtn").click();
     };
 
-    // Тыныс алу
     let breathTimer = null;
     let activeBreath = state.breathing[0] || { title: "4-4-4-4", inhale: 4, hold: 4, exhale: 4, cycles: 5 };
 
@@ -664,7 +714,6 @@
       document.getElementById("breathCircle").textContent = "Тоқтатылды";
     });
 
-    // Техникалар
     function renderTechniques() {
       const box = document.getElementById("techniquesList");
       box.innerHTML = state.techniques.map(t => `
@@ -676,7 +725,18 @@
       `).join("");
     }
 
-    // Тәлімгер бөлімі — Қосу әрекеттері
+    document.getElementById("addRuleBtn").addEventListener("click", () => {
+      const stage = document.getElementById("rStage").value.trim();
+      const body = document.getElementById("rBody").value.trim();
+      if (!stage || !body) return showToast("10-30-60 кезеңі мен мәтінін толтыр.");
+      state.rule103060.push({ id: "r_" + Date.now(), stage, body });
+      saveState();
+      render103060();
+      document.getElementById("rStage").value = "";
+      document.getElementById("rBody").value = "";
+      showToast("10-30-60 бөліміне карта қосылды!");
+    });
+
     document.getElementById("addMedBtn").addEventListener("click", () => {
       const title = document.getElementById("medTitle").value.trim();
       const focus = document.getElementById("medFocus").value.trim() || "Трейдер тыныштығы";
@@ -756,7 +816,7 @@
       showToast("Жаңа сабақ пен тапсырмалар қосылды!");
     });
 
-    // Алғашқы рендер
+    render103060();
     renderLessons();
     renderMeditations();
     renderBreathing();
