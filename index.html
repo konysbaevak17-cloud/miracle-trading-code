@@ -3,500 +3,483 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MIRACLE TRADING — 10-30-60, Сабақтар, Медитация және Психология</title>
+  <title>MIRACLE TRADING — Трейдер Коды: 100% Табыс Формуласы</title>
   <style>
     :root {
-      --bg: #0b0f17;
-      --card: #131a26;
-      --card-2: #192232;
-      --text: #eef2f7;
-      --muted: #9aa7bd;
-      --gold: #d4af37;
-      --gold-soft: rgba(212, 175, 55, 0.14);
+      --bg: #070b12;
+      --panel: #0e1522;
+      --panel-2: #141e30;
+      --text: #eef3fb;
+      --muted: #93a3bc;
+      --gold: #e0b841;
+      --gold-soft: rgba(224, 184, 65, 0.14);
+      --green: #22c55e;
       --border: rgba(255, 255, 255, 0.09);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background: radial-gradient(circle at top, #101a2c 0%, var(--bg) 55%);
       color: var(--text);
       line-height: 1.55;
-      padding-bottom: 60px;
+      padding-bottom: 64px;
     }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 18px; }
     header {
-      background: rgba(15, 21, 32, 0.92);
+      background: rgba(9, 14, 24, 0.92);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 20;
-      backdrop-filter: blur(10px);
+      z-index: 25;
+      backdrop-filter: blur(12px);
     }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
-    .top-bar {
+    .header-top {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 14px 0;
+      padding: 12px 0;
     }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .brand-badge {
-      width: 38px; height: 38px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--gold), #8e6d13);
-      color: #0b0f17; font-weight: 800;
-      display: grid; place-items: center; font-size: 16px;
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: linear-gradient(135deg, #f3d26b, #9c7414);
+      color: #070b12; font-weight: 900; font-size: 15px;
+      display: grid; place-items: center;
     }
-    .brand h1 { font-size: 18px; letter-spacing: 0.4px; }
-    .brand p { font-size: 12px; color: var(--muted); }
-    nav { display: flex; flex-wrap: wrap; gap: 8px; }
-    .nav-btn {
-      background: var(--card);
+    .brand-sub { font-size: 11px; letter-spacing: 0.8px; color: var(--gold); text-transform: uppercase; }
+    .brand h1 { font-size: 17px; font-weight: 800; }
+    .header-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 12px; color: var(--muted); }
+    .pill-stat {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
       color: var(--text);
+    }
+    .pill-stat strong { color: var(--gold); }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 12px;
+    }
+    .nav-btn {
+      background: var(--panel);
+      color: var(--muted);
       border: 1px solid var(--border);
       padding: 8px 14px;
       border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
       cursor: pointer;
-      font-size: 14px;
-      font-weight: 500;
       transition: 0.2s;
     }
     .nav-btn.active, .nav-btn:hover {
       background: var(--gold-soft);
       border-color: var(--gold);
-      color: #f6dc84;
+      color: #f8de88;
     }
-    main { padding-top: 24px; }
+    main { padding-top: 22px; }
     .section { display: none; }
     .section.active { display: block; }
-    .hero {
-      background: linear-gradient(135deg, rgba(212,175,55,0.12), rgba(19,26,38,0.95));
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 22px;
-      margin-bottom: 22px;
-    }
-    .hero h2 { font-size: 22px; margin-bottom: 6px; }
-    .hero p { color: var(--muted); font-size: 14px; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
       padding: 18px;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
-    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-    .pill {
-      font-size: 12px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--gold-soft);
-      color: #f3d574;
-      border: 1px solid rgba(212,175,55,0.35);
-      white-space: nowrap;
-    }
+    .card-label { font-size: 11px; letter-spacing: 0.8px; color: var(--gold); text-transform: uppercase; font-weight: 700; }
     .muted { color: var(--muted); font-size: 13px; }
-    .task-item {
-      display: flex; align-items: flex-start; gap: 8px;
-      background: var(--card-2); padding: 8px 10px; border-radius: 8px;
-      font-size: 13px;
+    .scale-row { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+    .scale-btn {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: var(--panel-2); border: 1px solid var(--border);
+      color: var(--text); font-weight: 700; cursor: pointer;
     }
-    .task-item input { margin-top: 3px; accent-color: var(--gold); }
+    .scale-btn.active { background: var(--green); color: #051109; border-color: var(--green); }
     .btn {
-      background: var(--gold);
-      color: #0b0f17;
-      border: none;
-      padding: 9px 14px;
-      border-radius: 9px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
+      background: var(--gold); color: #070b12; border: none;
+      padding: 9px 14px; border-radius: 10px; font-weight: 700; font-size: 13px; cursor: pointer;
     }
     .btn.secondary {
-      background: var(--card-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      font-weight: 500;
+      background: var(--panel-2); color: var(--text); border: 1px solid var(--border); font-weight: 600;
     }
-    .player-box {
-      background: var(--card);
-      border: 1px solid rgba(212,175,55,0.4);
+    .formula-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 20px;
+      padding: 18px;
+      margin-bottom: 18px;
     }
-    .player-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
-    .breath-circle {
-      width: 120px; height: 120px; border-radius: 50%;
-      margin: 14px auto;
-      background: radial-gradient(circle, rgba(212,175,55,0.35), rgba(212,175,55,0.06));
-      border: 2px solid var(--gold);
-      display: grid; place-items: center;
-      font-weight: 700; font-size: 15px; text-align: center;
-      transition: transform 1s ease;
-    }
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
-    }
-    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
-    label { font-size: 12px; color: var(--muted); }
+    .bars-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 14px; }
+    .bar-item { background: var(--panel-2); padding: 12px; border-radius: 12px; }
+    .bar-track { height: 8px; background: rgba(255,255,255,0.08); border-radius: 999px; overflow: hidden; margin-top: 8px; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--gold), #22c55e); width: 0%; transition: width 0.3s; }
+    .task-box { display: flex; align-items: flex-start; gap: 8px; background: var(--panel-2); padding: 9px 11px; border-radius: 10px; font-size: 13px; }
+    .task-box input { margin-top: 3px; accent-color: var(--gold); }
     input, textarea, select {
-      background: var(--card-2);
+      width: 100%;
+      background: var(--panel-2);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 9px 11px;
+      border-radius: 10px;
+      padding: 9px 12px;
       font-size: 14px;
       font-family: inherit;
     }
-    textarea { min-height: 76px; resize: vertical; }
-    .video-frame {
-      width: 100%; aspect-ratio: 16 / 9;
-      border-radius: 10px; border: 1px solid var(--border);
-      background: #070a10;
+    textarea { min-height: 74px; resize: vertical; }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 10px; }
+    label { font-size: 12px; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 10px 8px; text-align: left; }
+    th { color: var(--gold); font-size: 12px; }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 50;
+      background: #10261a; border: 1px solid var(--green); color: #bbf7d0;
+      padding: 11px 16px; border-radius: 12px; font-size: 13px; display: none;
     }
-    .status-note {
-      background: rgba(34, 197, 94, 0.12);
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      color: #86efac;
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 13px;
-      margin-bottom: 14px;
-      display: none;
+    .breath-ring {
+      width: 116px; height: 116px; border-radius: 50%; margin: 12px auto;
+      border: 2px solid var(--gold); background: var(--gold-soft);
+      display: grid; place-items: center; font-weight: 800; transition: transform 0.9s ease;
     }
+    .media-frame { width: 100%; aspect-ratio: 16/9; border-radius: 10px; border: 1px solid var(--border); background: #05080e; }
   </style>
 </head>
 <body>
   <header>
-    <div class="wrap top-bar">
-      <div class="brand">
-        <div class="brand-badge">MT</div>
-        <div>
-          <h1>MIRACLE TRADING</h1>
-          <p>10-30-60, Сабақтар, Медитация, Тыныс алу және Психология</p>
+    <div class="wrap">
+      <div class="header-top">
+        <div class="brand">
+          <div class="logo">MT</div>
+          <div>
+            <div class="brand-sub">MIRACLE TRADING ACADEMY · ЖАРЫҚ ТОЛҚЫН</div>
+            <h1>ТРЕЙДЕР КОДЫ: 100% ТАБЫС ФОРМУЛАСЫ</h1>
+          </div>
+        </div>
+        <div class="header-meta">
+          <div class="pill-stat">Сабақтар үлесі: <strong id="headerLessonPct">0%</strong> / 10%</div>
+          <div class="pill-stat">Жалпы күн: <strong id="headerTotalPct">0%</strong></div>
         </div>
       </div>
-      <nav id="nav">
-        <button class="nav-btn active" data-tab="rule103060">10-30-60</button>
-        <button class="nav-btn" data-tab="lessons">Сабақтар</button>
-        <button class="nav-btn" data-tab="meditation">Медитация</button>
-        <button class="nav-btn" data-tab="breathing">Тыныс алу</button>
-        <button class="nav-btn" data-tab="techniques">Техникалар</button>
+      <nav>
+        <button class="nav-btn active" data-tab="home">Басты / 60-30-10</button>
+        <button class="nav-btn" data-tab="lessons">Сабақтар & Тест</button>
+        <button class="nav-btn" data-tab="mind">Тыныс, Медитация & Техника</button>
+        <button class="nav-btn" data-tab="bonus">Қорытынды & Бонус</button>
         <button class="nav-btn" data-tab="mentor">Тәлімгер</button>
       </nav>
     </div>
   </header>
 
   <main class="wrap">
-    <div id="toast" class="status-note"></div>
+    <!-- 1. БАСТЫ / 60-30-10 -->
+    <section id="home" class="section active">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-label">Күнделікті ішкі күй диагностикасы</div>
+          <h3>Бүгінгі көңіл-күй мен энергия деңгейің қандай?</h3>
+          <p class="muted">«Энергиям төмен немесе ашулы сәтте сауда терминалын ашпаймын» — Трейдер серті.</p>
+          <div class="scale-row" id="moodScale"></div>
+          <p class="muted" id="moodCaption">Таңдалған деңгей: 8 / 10</p>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+            <button class="btn secondary" id="sleepYesBtn">Иә, сергекпін</button>
+            <button class="btn secondary" id="sleepNoBtn">Жоқ, демалыс керек</button>
+          </div>
+        </div>
 
-    <!-- 10-30-60 БӨЛІМІ -->
-    <section id="rule103060" class="section active">
-      <div class="hero">
-        <h2 id="r103060Title">10-30-60 Жүйесі және Тәртіп Құрылымы</h2>
-        <p id="r103060Desc">Алдыңғы бөлімдегі 10-30-60 құрылымы сақталды. Қажет болса, төмендегі карталарды өз мәтініңмен немесе Тәлімгер бөлімінен толықтыра аласың.</p>
-      </div>
-      <div id="rule103060List" class="grid"></div>
-    </section>
-
-    <!-- САБАҚТАР -->
-    <section id="lessons" class="section">
-      <div class="hero">
-        <h2>Сабақтар және Тапсырмалар</h2>
-        <p>Видео сабақтарды қарап, әр сабақтың тапсырмаларын белгілеп отыр. Жаңа сабақ пен тапсырмаларды Тәлімгер бөлімінен үнемі қосуға болады.</p>
-      </div>
-      <div id="lessonsList" class="grid"></div>
-    </section>
-
-    <!-- МЕДИТАЦИЯ -->
-    <section id="meditation" class="section">
-      <div class="hero">
-        <h2>Медитация бөлімі (Аудио + Дауыстық жетек)</h2>
-        <p>Өз дауысыңмен жазылған аудио файлды немесе сілтемені қоссаң, ойнатқыштан тікелей ойнайды. Аудио файл болмаса, кіріктірілген дауыстық жетек сөйлейді.</p>
+        <div class="card">
+          <div class="card-label">10-30-60 Тәртіп Құрылымы</div>
+          <h3>Күндік тәртіп және фокус кезеңдері</h3>
+          <div id="home103060List" style="display:flex; flex-direction:column; gap:8px;"></div>
+        </div>
       </div>
 
-      <div class="player-box">
-        <div class="card-top">
+      <div class="formula-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
           <div>
-            <h3 id="activeMedTitle">Медитация таңдаңыз</h3>
-            <p class="muted" id="activeMedFocus"></p>
+            <h3>Бүгінгі Табыс Формуласының Орындалуы</h3>
+            <p class="muted">60-30-10 тәртібі және барлық сабақ тапсырмаларын толық орындау арқылы 10% сабақ көрсеткіші</p>
           </div>
-          <span class="pill" id="activeMedDuration">0 мин</span>
+          <div style="text-align:right;">
+            <div class="muted">Жалпы көрсеткіш</div>
+            <strong style="font-size:24px; color:var(--gold);" id="formulaTotalText">0%</strong>
+          </div>
         </div>
-        <p class="muted" id="activeMedScript" style="margin-top:10px;"></p>
-        <audio id="audioPlayer" controls style="width:100%; margin-top:12px;"></audio>
-        <div class="player-controls">
-          <button class="btn" id="playBtn">▶ Ойнату / Дауыс</button>
-          <button class="btn secondary" id="stopBtn">⏹ Тоқтату</button>
-          <span class="muted" id="timerDisplay">Таймер: 00:00</span>
+        <div class="bars-3">
+          <div class="bar-item">
+            <div style="display:flex; justify-content:space-between; font-size:13px;">
+              <span>60% Негізгі жүйе / Тәртіп</span>
+              <strong id="pct60Text">0 / 60%</strong>
+            </div>
+            <div class="bar-track"><div class="bar-fill" id="bar60"></div></div>
+          </div>
+          <div class="bar-item">
+            <div style="display:flex; justify-content:space-between; font-size:13px;">
+              <span>30% Психология / Талдау</span>
+              <strong id="pct30Text">0 / 30%</strong>
+            </div>
+            <div class="bar-track"><div class="bar-fill" id="bar30"></div></div>
+          </div>
+          <div class="bar-item">
+            <div style="display:flex; justify-content:space-between; font-size:13px;">
+              <span>10% Сабақ тапсырмалары</span>
+              <strong id="pct10Text">0 / 10%</strong>
+            </div>
+            <div class="bar-track"><div class="bar-fill" id="bar10"></div></div>
+          </div>
         </div>
       </div>
-
-      <div id="meditationList" class="grid"></div>
     </section>
 
-    <!-- ТЫНЫС АЛУ -->
-    <section id="breathing" class="section">
-      <div class="hero">
-        <h2>Тыныс алу жаттығулары</h2>
-        <p>Сауда алдында және эмоция көтерілгенде жүйке жүйесін теңестіретін тыныс ритмдері.</p>
+    <!-- 2. САБАҚТАР & ТЕСТ -->
+    <section id="lessons" class="section">
+      <div class="card" style="margin-bottom:18px;">
+        <div class="card-label">Ашық оқу бағдарламасы</div>
+        <h2>Сабақтар: Видео, Аудио, Тапсырмалар және Тест</h2>
+        <p class="muted">Барлық сабақ ашық. Сабақтағы тапсырмалар мен тестті толық орындағанда 10% сабақ үлесі есептеліп, бонустар ашылады.</p>
       </div>
+      <div id="lessonsContainer" class="grid-2"></div>
+    </section>
+
+    <!-- 3. ТЫНЫС, МЕДИТАЦИЯ & ТЕХНИКА -->
+    <section id="mind" class="section">
+      <div class="card" style="margin-bottom:18px;">
+        <div class="card-label">Медитация — Аудио файл немесе Дауыстық жетек</div>
+        <h3 id="medActiveTitle">Медитация таңдаңыз</h3>
+        <p class="muted" id="medActiveFocus"></p>
+        <p class="muted" id="medActiveScript" style="margin-top:6px;"></p>
+        <audio id="medAudioEl" controls style="width:100%; margin-top:8px;"></audio>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:8px;">
+          <button class="btn" id="medPlayBtn">▶ Тыңдау / Дауыс</button>
+          <button class="btn secondary" id="medStopBtn">⏹ Тоқтату</button>
+        </div>
+      </div>
+
+      <div class="grid-3" id="meditationsGrid" style="margin-bottom:22px;"></div>
+
       <div class="card" style="margin-bottom:18px; text-align:center;">
-        <h3 id="breathTitle">4-4-4-4 Шаршы тыныс</h3>
-        <div class="breath-circle" id="breathCircle">Дайын</div>
-        <p class="muted" id="breathStatus">Жаттығуды таңдап, бастау батырмасын бас.</p>
-        <div style="display:flex; justify-content:center; gap:10px; margin-top:10px;">
-          <button class="btn" id="startBreathBtn">Бастау</button>
-          <button class="btn secondary" id="stopBreathBtn">Тоқтату</button>
+        <div class="card-label">Тыныс алу жаттығуы</div>
+        <h3 id="breathActiveName">4-4-4-4 Шаршы тыныс</h3>
+        <div class="breath-ring" id="breathRing">Дайын</div>
+        <p class="muted" id="breathActiveDesc">Жаттығуды таңдап, бастау батырмасын бас.</p>
+        <div style="display:flex; justify-content:center; gap:10px; margin-top:8px;">
+          <button class="btn" id="breathStartBtn">Бастау</button>
+          <button class="btn secondary" id="breathStopBtn">Тоқтату</button>
         </div>
       </div>
-      <div id="breathingList" class="grid"></div>
-    </section>
+      <div class="grid-3" id="breathingGrid" style="margin-bottom:22px;"></div>
 
-    <!-- ТЕХНИКАЛАР -->
-    <section id="techniques" class="section">
-      <div class="hero">
-        <h2>Трейдер психологиясын жақсарту техникалары</h2>
-        <p>FOMO, кек алу саудасы, тәртіп және жоғалтуды дұрыс қабылдауға арналған практикалық қадамдар.</p>
+      <div class="card" style="margin-bottom:14px;">
+        <div class="card-label">Трейдер психологиясы</div>
+        <h3>Психологиялық күйді жақсарту техникалары</h3>
       </div>
-      <div id="techniquesList" class="grid"></div>
+      <div class="grid-2" id="techniquesGrid"></div>
     </section>
 
-    <!-- ТӘЛІМГЕР -->
+    <!-- 4. ҚОРЫТЫНДЫ & БОНУС -->
+    <section id="bonus" class="section">
+      <div class="card" style="margin-bottom:18px;">
+        <div class="card-label">Марапаттар, Бонус сабақтар және Кітапшалар</div>
+        <h2>Қорытынды және Бонустық Материалдар</h2>
+        <p class="muted" id="bonusUnlockStatus">Сабақ тапсырмалары орындалған сайын 10% көрсеткіші толып, бонус сабақтар мен кітапшалар ашылады.</p>
+      </div>
+      <div class="grid-2" id="bonusGrid"></div>
+    </section>
+
+    <!-- 5. ТӘЛІМГЕР (PIN: 2026, өріс бос) -->
     <section id="mentor" class="section">
-      <div class="hero">
-        <h2>Тәлімгер бөлімі — Толықтыру және Жаңарту</h2>
-        <p>10-30-60 бөлімін түзету, жаңа медитация (өз дауысыңмен аудио жүктеу), психология техникасы, тыныс алу жаттығуы және сабақ/тапсырмалар қосу.</p>
+      <div id="mentorLockBox" class="card" style="max-width:440px; margin:20px auto;">
+        <div class="card-label">Тәлімгер панелі</div>
+        <h3>Қолжетімділік кодын енгізіңіз</h3>
+        <div class="field" style="margin-top:8px;">
+          <input id="mentorPinInput" type="password" placeholder="" autocomplete="off" />
+        </div>
+        <button class="btn" id="mentorUnlockBtn">Кіру</button>
       </div>
 
-      <div class="form-grid">
-        <!-- 0. 10-30-60 картасын қосу/өңдеу -->
-        <div class="card">
-          <h3>0. 10-30-60 бөліміне карта қосу</h3>
-          <div class="field">
-            <label>Кезең / Атауы (мысалы: 10 минут / 30 минут / 60 минут)</label>
-            <input id="rStage" placeholder="Мысалы: 10 минут — Дайындық және нарық шолуы" />
+      <div id="mentorPanel" style="display:none;">
+        <div class="card" style="margin-bottom:18px;">
+          <div class="card-label">Тәлімгерге ғана арналған бағалау шкаласы таблицасы</div>
+          <h3>Шәкірттердің 10-30-60 және 10% сабақ тапсырмалары бойынша бағалау кестесі</h3>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Шәкірт</th>
+                  <th>10-30-60 Тәртіп</th>
+                  <th>Сабақ тапсырмалары (10%)</th>
+                  <th>Марапат / Бонус күйі</th>
+                </tr>
+              </thead>
+              <tbody id="mentorEvalBody"></tbody>
+            </table>
           </div>
-          <div class="field">
-            <label>Мазмұны / Ережесі</label>
-            <textarea id="rBody" placeholder="Осы кезеңде не істеледі, қандай тәртіп сақталады..."></textarea>
+          <div class="grid-2" style="margin-top:12px;">
+            <input id="evalStudentName" placeholder="Шәкірт аты-жөні" />
+            <input id="eval103060Score" placeholder="10-30-60 бағасы (мысалы: 90/100)" />
           </div>
-          <button class="btn" id="addRuleBtn">+ Толтыру / 10-30-60 картасын қосу</button>
+          <div style="margin-top:10px;">
+            <button class="btn" id="addEvalRowBtn">+ Шәкірт жолын қосу</button>
+          </div>
         </div>
 
-        <!-- 1. Медитация қосу -->
-        <div class="card">
-          <h3>1. Медитация қосу</h3>
-          <div class="field">
-            <label>Медитация атауы</label>
-            <input id="medTitle" placeholder="Мысалы: Сессия алдындағы суық ақыл" />
+        <div class="grid-2">
+          <!-- Сабақ қосу -->
+          <div class="card">
+            <h3>Сабақ (Видео, Аудио, Тапсырма, Тест) қосу</h3>
+            <div class="field"><label>Сабақ атауы</label><input id="newLesTitle" placeholder="Мысалы: 3-сабақ — Нарық ликвидтілігі" /></div>
+            <div class="field"><label>Видео сілтеме (YouTube / MP4)</label><input id="newLesVideo" placeholder="https://..." /></div>
+            <div class="field"><label>Аудио сілтеме (MP3 / URL)</label><input id="newLesAudio" placeholder="https://..." /></div>
+            <div class="field"><label>Тапсырмалар (әр жолға бір тапсырма)</label><textarea id="newLesTasks" placeholder="1-тапсырма&#10;2-тапсырма"></textarea></div>
+            <div class="field"><label>Тест сұрағы</label><input id="newLesQuizQ" placeholder="Саудаға кіру алдында ең бірінші не тексеріледі?" /></div>
+            <div class="field"><label>Тест жауабы (дұрыс нұсқа)</label><input id="newLesQuizA" placeholder="Тәуекел мен жоспар" /></div>
+            <button class="btn" id="saveNewLessonBtn">+ Сабақты сақтау</button>
           </div>
-          <div class="field">
-            <label>Фокус / Бағыты</label>
-            <input id="medFocus" placeholder="Мысалы: 1:100 тәртібі және эмоцияны басу" />
-          </div>
-          <div class="field">
-            <label>Ұзақтығы (минут)</label>
-            <input id="medDuration" type="number" value="5" min="1" />
-          </div>
-          <div class="field">
-            <label>Өз дауысыңмен аудио файл жүктеу (MP3, WAV, M4A)</label>
-            <input id="medAudioFile" type="file" accept="audio/*" />
-          </div>
-          <div class="field">
-            <label>Немесе аудио сілтеме (URL, міндетті емес)</label>
-            <input id="medAudioUrl" placeholder="https://...mp3" />
-          </div>
-          <div class="field">
-            <label>Дауыстық жетек мәтіні (аудио болмаса дауыстап оқылады)</label>
-            <textarea id="medScript" placeholder="Терең тыныс ал. Нарықтағы әр қозғалыс тек ақпарат..."></textarea>
-          </div>
-          <button class="btn" id="addMedBtn">+ Толтыру / Медитацияны қосу</button>
-        </div>
 
-        <!-- 2. Техника қосу -->
-        <div class="card">
-          <h3>2. Психология техникасын қосу</h3>
-          <div class="field">
-            <label>Техника атауы</label>
-            <input id="techTitle" placeholder="Мысалы: Стоп-лосс қабылдау ережесі" />
+          <!-- Медитация қосу -->
+          <div class="card">
+            <h3>Медитация қосу (Аудио файл немесе Дауыстық мәтін)</h3>
+            <div class="field"><label>Медитация атауы</label><input id="newMedTitle" placeholder="Мысалы: Сауда алдындағы тыныштық" /></div>
+            <div class="field"><label>Фокус / Бағыты</label><input id="newMedFocus" placeholder="Эмоцияны басу және фокус" /></div>
+            <div class="field"><label>Аудио файл жүктеу (MP3, WAV, M4A)</label><input id="newMedFile" type="file" accept="audio/*" /></div>
+            <div class="field"><label>Немесе аудио сілтеме</label><input id="newMedUrl" placeholder="https://...mp3" /></div>
+            <div class="field"><label>Дауыстық жетек мәтіні</label><textarea id="newMedScript" placeholder="Терең тыныс ал..."></textarea></div>
+            <button class="btn" id="saveNewMedBtn">+ Медитацияны қосу</button>
           </div>
-          <div class="field">
-            <label>Қай кезде қолданылады?</label>
-            <input id="techWhen" placeholder="Мысалы: Қатарынан 2 стоп алғанда" />
-          </div>
-          <div class="field">
-            <label>Орындау қадамдары</label>
-            <textarea id="techSteps" placeholder="1. Графикті 15 минутқа жап&#10;2. 4-7-8 тыныс жаса&#10;3. Журналға себебін жаз"></textarea>
-          </div>
-          <button class="btn" id="addTechBtn">+ Толтыру / Техниканы қосу</button>
-        </div>
 
-        <!-- 3. Тыныс алу қосу -->
-        <div class="card">
-          <h3>3. Тыныс алу жаттығуын қосу</h3>
-          <div class="field">
-            <label>Жаттығу атауы</label>
-            <input id="brTitle" placeholder="Мысалы: Тез сабырға келу (3-3-6)" />
-          </div>
-          <div class="field">
-            <label>Тыныс алу (сек) / Ұстау (сек) / Шығару (сек)</label>
-            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
-              <input id="brIn" type="number" value="3" min="1" placeholder="Алу" />
-              <input id="brHold" type="number" value="3" min="0" placeholder="Ұстау" />
-              <input id="brOut" type="number" value="6" min="1" placeholder="Шығару" />
+          <!-- Техника және Тыныс алу қосу -->
+          <div class="card">
+            <h3>Психология техникасын қосу</h3>
+            <div class="field"><label>Техника атауы</label><input id="newTechTitle" placeholder="Мысалы: FOMO тоқтату әдісі" /></div>
+            <div class="field"><label>Қадамдары</label><textarea id="newTechSteps" placeholder="1. Экраннан алшақта&#10;2. Тыныс жаса"></textarea></div>
+            <button class="btn" id="saveNewTechBtn">+ Техниканы қосу</button>
+
+            <hr style="border:none; border-top:1px solid var(--border); margin:10px 0;" />
+            <h3>Тыныс алу жаттығуын қосу</h3>
+            <div class="field"><label>Атауы</label><input id="newBrTitle" placeholder="Мысалы: 4-7-8 Терең тыныс" /></div>
+            <div class="grid-3">
+              <input id="newBrIn" type="number" value="4" min="1" placeholder="Алу (с)" />
+              <input id="newBrHold" type="number" value="7" min="0" placeholder="Ұстау (с)" />
+              <input id="newBrOut" type="number" value="8" min="1" placeholder="Шығару (с)" />
+            </div>
+            <div style="margin-top:10px;">
+              <button class="btn" id="saveNewBrBtn">+ Тыныс жаттығуын қосу</button>
             </div>
           </div>
-          <div class="field">
-            <label>Цикл саны</label>
-            <input id="brCycles" type="number" value="5" min="1" />
-          </div>
-          <button class="btn" id="addBrBtn">+ Толтыру / Тынысты қосу</button>
-        </div>
 
-        <!-- 4. Сабақ + Видео + Тапсырмалар қосу -->
-        <div class="card">
-          <h3>4. Сабақ, Видео және Тапсырмалар қосу</h3>
-          <div class="field">
-            <label>Сабақ тақырыбы</label>
-            <input id="lesTitle" placeholder="Мысалы: Ликвидтілік және 1:100 тәуекел есебі" />
+          <!-- 10-30-60 және Бонус/Кітапша қосу -->
+          <div class="card">
+            <h3>10-30-60 картасын қосу</h3>
+            <div class="field"><label>Кезең атауы</label><input id="newRStage" placeholder="Мысалы: 10 минут — Дайындық" /></div>
+            <div class="field"><label>Мазмұны</label><textarea id="newRBody" placeholder="Тәртіп ережесі..."></textarea></div>
+            <button class="btn" id="saveNewRuleBtn">+ 10-30-60 қосу</button>
+
+            <hr style="border:none; border-top:1px solid var(--border); margin:10px 0;" />
+            <h3>Бонус сабақ / Кітапша / Марапат қосу</h3>
+            <div class="field"><label>Атауы</label><input id="newBonusTitle" placeholder="Мысалы: 1:100 Тәртіп Кітапшасы" /></div>
+            <div class="field"><label>Сипаттамасы немесе сілтемесі</label><textarea id="newBonusDesc" placeholder="Қысқаша сипаттама немесе материал сілтемесі"></textarea></div>
+            <button class="btn" id="saveNewBonusBtn">+ Бонус/Кітапша қосу</button>
           </div>
-          <div class="field">
-            <label>Видео сілтеме (YouTube embed/watch немесе MP4)</label>
-            <input id="lesVideo" placeholder="https://www.youtube.com/watch?v=... немесе MP4 сілтеме" />
-          </div>
-          <div class="field">
-            <label>Тапсырмалар (әр тапсырманы жаңа жолға жаз)</label>
-            <textarea id="lesTasks" placeholder="Графиктен 3 негізгі ликвидтілік аймағын белгіле&#10;ТП1–ТП4 жартылай жабу есебін кестеге түсір"></textarea>
-          </div>
-          <button class="btn" id="addLesBtn">+ Толтыру / Сабақты қосу</button>
         </div>
       </div>
     </section>
   </main>
 
-  <script>
-    const STORAGE_KEY = "miracle_trading_hub_v2";
+  <div class="toast" id="toast"></div>
 
-    const defaultData = {
+  <script>
+    const MENTOR_PIN = "2026";
+    const STORE_KEY = "miracle_trading_academy_v3";
+
+    const initialState = {
+      mood: 8,
+      awake: true,
       rule103060: [
-        {
-          id: "r1",
-          stage: "10 минут — Фокус және тыныштық",
-          body: "Графикке кірмес бұрын 10 минут тыныс алу, медитация және тәуекел ережесін еске түсіру."
-        },
-        {
-          id: "r2",
-          stage: "30 минут — Талдау және сетап күту",
-          body: "Негізгі деңгейлерді, ликвидтілік пен құрылымды бақылап, тек жоспардағы сапалы нүктені күту."
-        },
-        {
-          id: "r3",
-          stage: "60 минут — Сессия тәртібі және қорытынды",
-          body: "Позицияны басқару (стопты шығынсыздыққа жылжыту, жартылай жабу) және сессия нәтижесін сабырмен тіркеу."
-        }
+        { stage: "10 минут — Дайындық және фокус", body: "Тыныс алу, медитация және тәуекел ережесін бекіту." },
+        { stage: "30 минут — Нарық талдауы", body: "Құрылым, ликвидтілік және нақты сетапты күту." },
+        { stage: "60 минут — Тәртіп және қорытынды", body: "Жүйе бойынша басқару және күнделікті есеп." }
       ],
       lessons: [
         {
-          id: "l1",
-          title: "1-сабақ: Нарық құрылымы және Тәртіп негізі",
+          title: "1-сабақ: Нарық құрылымы және Тәртіп",
           video: "",
-          tasks: [
-            "XAUUSD немесе US100 графигінде соңғы импульс пен кері серпілісті белгіле.",
-            "Саудаға кірер алдында тәуекел мен стоп-лосс орнын нақтыла."
-          ],
-          done: [false, false]
-        },
-        {
-          id: "l2",
-          title: "2-сабақ: 1:100 Тәуекел-Пайда және ТП1–ТП4 жүйесі",
-          video: "",
-          tasks: [
-            "Кестеде 1:20, 1:30 және 1:100 мүмкіндіктерін салыстыр.",
-            "Пайда аймағында жартылай жабу және стопты шығынсыздыққа жылжыту жоспарын жаз."
-          ],
-          done: [false, false]
+          audio: "",
+          tasks: ["Графикте негізгі импульс пен деңгейді белгіле.", "Тәуекел мен стоп-лосс орнын жаз."],
+          done: [false, false],
+          quizQ: "Саудаға кіру алдында ең маңыздысы не?",
+          quizA: "Тәуекел мен жүйе",
+          quizPassed: false
         }
       ],
       meditations: [
         {
-          id: "m1",
           title: "Нарық алдындағы тыныштық",
           focus: "Суық ақыл және шоғырлану",
-          duration: 5,
           audioUrl: "",
-          script: "Көзіңді жайлап жұм. Иығыңды түсір. Нарық қазір де бар, ертең де болады. Сен тек сапалы сетапты күтетін сабырлы бақылаушысың."
+          script: "Көзіңді жайлап жұм. Терең тыныс ал. Нарықтағы әр қозғалысты сабырмен бақыла."
         },
         {
-          id: "m2",
-          title: "Тәуекел мен эмоцияны теңестіру",
+          title: "Эмоцияны теңестіру және тәртіп",
           focus: "FOMO және асығыстықты басу",
-          duration: 6,
           audioUrl: "",
-          script: "Әрбір позиция — ықтималдық қана. Бір сауданың нәтижесі сенің құндылығыңды анықтамайды. Тыныс ал және жоспарға сен."
-        },
-        {
-          id: "m3",
-          title: "Саудадан кейінгі қалпына келу",
-          focus: "Пайда немесе стоптан кейін таза күйге өту",
-          duration: 5,
-          audioUrl: "",
-          script: "Бүгінгі сессия аяқталды. Натижені сабырмен қабылда, сабағын ал және өміріңнің басқа бөлігіне тыныш көңілмен орал."
+          script: "Асықпа. Сапалы сетап өз уақытында келеді. Сен тәртіпті трейдерсің."
         }
       ],
       breathing: [
-        { id: "b1", title: "4-4-4-4 Шаршы тыныс", inhale: 4, hold: 4, exhale: 4, cycles: 5 },
-        { id: "b2", title: "4-7-8 Терең тынышталу", inhale: 4, hold: 7, exhale: 8, cycles: 4 },
-        { id: "b3", title: "4-6 Тепе-теңдік тынысы", inhale: 4, hold: 0, exhale: 6, cycles: 6 }
+        { title: "4-4-4-4 Шаршы тыныс", inhale: 4, hold: 4, exhale: 4, cycles: 5 },
+        { title: "4-7-8 Терең тынышталу", inhale: 4, hold: 7, exhale: 8, cycles: 4 }
       ],
       techniques: [
         {
-          id: "t1",
           title: "FOMO және кек алу саудасын тоқтату",
-          when: "Баға қашып кеткенде немесе стоптан кейін бірден қайта кіргің келгенде",
-          steps: "1. Компьютер/телефоннан бір қадам артқа шегін.\n2. 10 минутқа экранға қарама.\n3. Өзіңнен сұра: «Бұл менің жоспарымда бар ма, әлде эмоция ма?»"
+          steps: "1. Графиктен 10 минутқа көз ал.\n2. Тыныс алу ритмін ретте.\n3. Тек жүйедегі сигналды күт."
         },
         {
-          id: "t2",
-          title: "Жоғалтуды суық қабылдау және қайта жүктелу",
-          when: "Стоп-лосс жабылғанда",
-          steps: "1. Стоп — жүйенің қорғанысы екенін еске ал.\n2. Терең 5 рет тыныс шығар.\n3. Келесі сессияға таза баспен өт."
+          title: "Жоғалтуды сабырмен қабылдау",
+          steps: "1. Стоп — жүйе қорғанысы екенін қабылда.\n2. Кек алу ниетін байқап, тоқтат.\n3. Келесі қадамды таза күйде жаса."
         }
+      ],
+      bonuses: [
+        { title: "Марапат: Тәртіпті Трейдер Сертификаты", desc: "Сабақ тапсырмалары толық орындалғанда ашылатын марапат." },
+        { title: "Бонус сабақ & Кітапша: 1:100 Тәртіп Жүйесі", desc: "Практикалық тапсырмалар мен қысқаша әдістемелік кітапша." }
+      ],
+      evaluations: [
+        { name: "1-шәкірт (үлгі)", r103060: "85%", lessons10: "0 / 10%", reward: "Тапсырмалар орындалуда" }
       ]
     };
 
-    function loadState() {
+    function loadData() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(defaultData);
-        return { ...structuredClone(defaultData), ...JSON.parse(raw) };
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return structuredClone(initialState);
+        return { ...structuredClone(initialState), ...JSON.parse(raw) };
       } catch {
-        return structuredClone(defaultData);
+        return structuredClone(initialState);
       }
     }
 
-    let state = loadState();
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    let db = loadData();
+    function saveData() {
+      localStorage.setItem(STORE_KEY, JSON.stringify(db));
+      updateAllUI();
     }
 
-    function showToast(msg) {
+    function notify(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.style.display = "block";
-      setTimeout(() => { el.style.display = "none"; }, 3000);
+      setTimeout(() => { el.style.display = "none"; }, 2800);
     }
 
+    // Қойындылар
     document.querySelectorAll(".nav-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
@@ -506,321 +489,419 @@
       });
     });
 
+    // Көңіл-күй шкаласы
+    function renderMood() {
+      const box = document.getElementById("moodScale");
+      box.innerHTML = "";
+      for (let i = 1; i <= 10; i++) {
+        const b = document.createElement("button");
+        b.className = "scale-btn" + (db.mood === i ? " active" : "");
+        b.textContent = i;
+        b.onclick = () => { db.mood = i; saveData(); };
+        box.appendChild(b);
+      }
+      document.getElementById("moodCaption").textContent =
+        `Таңдалған деңгей: ${db.mood} / 10 · Ұйқы: ${db.awake ? "Сергек" : "Демалыс керек"}`;
+    }
+
+    document.getElementById("sleepYesBtn").onclick = () => { db.awake = true; saveData(); };
+    document.getElementById("sleepNoBtn").onclick = () => { db.awake = false; saveData(); };
+
+    // 10-30-60
     function render103060() {
-      const box = document.getElementById("rule103060List");
-      box.innerHTML = state.rule103060.map(item => `
-        <div class="card">
-          <div class="card-top">
-            <h3>${item.stage}</h3>
-            <span class="pill">10-30-60</span>
-          </div>
-          <p style="white-space:pre-line; font-size:13px; color:#d7e0ee;">${item.body}</p>
+      document.getElementById("home103060List").innerHTML = db.rule103060.map(r => `
+        <div class="task-box" style="flex-direction:column;">
+          <strong>${r.stage}</strong>
+          <span class="muted">${r.body}</span>
         </div>
       `).join("");
     }
 
-    function toEmbedUrl(url) {
+    // 10% сабақ тапсырмаларының есебі
+    function calcLessonsProgress() {
+      let totalItems = 0;
+      let doneItems = 0;
+      db.lessons.forEach(l => {
+        const tCount = l.tasks.length;
+        totalItems += tCount + 1; // тапсырмалар + тест
+        doneItems += (l.done || []).filter(Boolean).length;
+        if (l.quizPassed) doneItems += 1;
+      });
+      const ratio = totalItems > 0 ? doneItems / totalItems : 0;
+      const pct10 = Math.round(ratio * 10);
+      return { ratio, pct10 };
+    }
+
+    function updateFormulaBars() {
+      const { ratio, pct10 } = calcLessonsProgress();
+      const p60 = Math.round(ratio * 60);
+      const p30 = Math.round(ratio * 30);
+      const total = p60 + p30 + pct10;
+
+      document.getElementById("pct60Text").textContent = `${p60} / 60%`;
+      document.getElementById("pct30Text").textContent = `${p30} / 30%`;
+      document.getElementById("pct10Text").textContent = `${pct10} / 10%`;
+      document.getElementById("formulaTotalText").textContent = `${total}%`;
+      document.getElementById("headerLessonPct").textContent = `${pct10}%`;
+      document.getElementById("headerTotalPct").textContent = `${total}%`;
+
+      document.getElementById("bar60").style.width = `${(p60 / 60) * 100}%`;
+      document.getElementById("bar30").style.width = `${(p30 / 30) * 100}%`;
+      document.getElementById("bar10").style.width = `${(pct10 / 10) * 100}%`;
+
+      if (db.evaluations[0]) {
+        db.evaluations[0].lessons10 = `${pct10} / 10%`;
+        db.evaluations[0].reward = pct10 === 10 ? "Марапат & Бонус ашылды" : "Орындалуда";
+      }
+    }
+
+    function embedVideo(url) {
       if (!url) return "";
-      const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]+)/);
-      if (ytMatch) return `https://www.youtube.com/embed/${ytMatch[1]}`;
-      return url;
+      const m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]+)/);
+      return m ? `https://www.youtube.com/embed/${m[1]}` : url;
     }
 
     function renderLessons() {
-      const box = document.getElementById("lessonsList");
-      box.innerHTML = state.lessons.map((l, idx) => {
-        const embed = toEmbedUrl(l.video);
-        const videoHtml = embed
-          ? (embed.includes("youtube.com/embed") || embed.includes("vimeo.com")
-              ? `<iframe class="video-frame" src="${embed}" allowfullscreen></iframe>`
-              : `<video class="video-frame" controls src="${embed}"></video>`)
-          : `<div class="muted" style="padding:10px; background:var(--card-2); border-radius:8px;">Видео сілтемесі әлі қосылмаған</div>`;
-
+      const box = document.getElementById("lessonsContainer");
+      box.innerHTML = db.lessons.map((l, idx) => {
+        const vUrl = embedVideo(l.video);
+        const videoBlock = vUrl
+          ? (vUrl.includes("youtube.com/embed")
+              ? `<iframe class="media-frame" src="${vUrl}" allowfullscreen></iframe>`
+              : `<video class="media-frame" controls src="${vUrl}"></video>`)
+          : "";
+        const audioBlock = l.audio ? `<audio controls src="${l.audio}" style="width:100%;"></audio>` : "";
         const tasksHtml = l.tasks.map((t, tIdx) => `
-          <label class="task-item">
-            <input type="checkbox" ${l.done && l.done[tIdx] ? "checked" : ""} onchange="toggleTask(${idx}, ${tIdx})" />
+          <label class="task-box">
+            <input type="checkbox" ${l.done && l.done[tIdx] ? "checked" : ""} onchange="toggleLessonTask(${idx}, ${tIdx})" />
             <span>${t}</span>
           </label>
         `).join("");
 
         return `
           <div class="card">
-            <div class="card-top">
-              <h3>${l.title}</h3>
-              <span class="pill">${l.tasks.length} тапсырма</span>
+            <h3>${l.title}</h3>
+            ${videoBlock}
+            ${audioBlock}
+            <div style="display:flex; flex-direction:column; gap:7px;">${tasksHtml}</div>
+            <div class="task-box" style="flex-direction:column;">
+              <strong>Тест: ${l.quizQ || "Сабақ қорытындысы"}</strong>
+              <span class="muted">Жауап бағыты: ${l.quizA || "Жүйе бойынша"}</span>
+              <label style="display:flex; align-items:center; gap:8px; margin-top:4px; color:var(--text);">
+                <input type="checkbox" ${l.quizPassed ? "checked" : ""} onchange="toggleQuiz(${idx})" />
+                <span>Тест тапсырмасын орындадым</span>
+              </label>
             </div>
-            ${videoHtml}
-            <div style="display:flex; flex-direction:column; gap:8px;">${tasksHtml}</div>
           </div>
         `;
       }).join("");
     }
 
-    window.toggleTask = function(lIdx, tIdx) {
-      if (!state.lessons[lIdx].done) state.lessons[lIdx].done = [];
-      state.lessons[lIdx].done[tIdx] = !state.lessons[lIdx].done[tIdx];
-      saveState();
+    window.toggleLessonTask = (lIdx, tIdx) => {
+      if (!db.lessons[lIdx].done) db.lessons[lIdx].done = [];
+      db.lessons[lIdx].done[tIdx] = !db.lessons[lIdx].done[tIdx];
+      saveData();
     };
 
-    let currentMed = state.meditations[0] || null;
-    let timerInterval = null;
-    let remainingSec = 0;
+    window.toggleQuiz = (lIdx) => {
+      db.lessons[lIdx].quizPassed = !db.lessons[lIdx].quizPassed;
+      saveData();
+    };
 
-    function selectMed(id) {
-      const m = state.meditations.find(x => x.id === id);
+    // Медитация және дауыс
+    let activeMedIdx = 0;
+    function selectMed(i) {
+      activeMedIdx = i;
+      const m = db.meditations[i];
       if (!m) return;
-      currentMed = m;
-      document.getElementById("activeMedTitle").textContent = m.title;
-      document.getElementById("activeMedFocus").textContent = m.focus;
-      document.getElementById("activeMedDuration").textContent = `${m.duration} мин`;
-      document.getElementById("activeMedScript").textContent = m.script || "Дауыстық мәтін көрсетілмеген.";
-      const player = document.getElementById("audioPlayer");
-      player.src = m.audioUrl || "";
-      remainingSec = (Number(m.duration) || 5) * 60;
-      updateTimerText();
+      document.getElementById("medActiveTitle").textContent = m.title;
+      document.getElementById("medActiveFocus").textContent = m.focus || "";
+      document.getElementById("medActiveScript").textContent = m.script || "";
+      document.getElementById("medAudioEl").src = m.audioUrl || "";
     }
 
-    function updateTimerText() {
-      const m = String(Math.floor(remainingSec / 60)).padStart(2, "0");
-      const s = String(remainingSec % 60).padStart(2, "0");
-      document.getElementById("timerDisplay").textContent = `Таймер: ${m}:${s}`;
-    }
-
-    function speakText(text) {
-      if (!("speechSynthesis" in window) || !text) return;
+    function speakKz(txt) {
+      if (!("speechSynthesis" in window) || !txt) return;
       window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "kk-KZ";
-      utter.rate = 0.92;
-      window.speechSynthesis.speak(utter);
+      const u = new SpeechSynthesisUtterance(txt);
+      u.lang = "kk-KZ";
+      u.rate = 0.92;
+      window.speechSynthesis.speak(u);
     }
 
-    document.getElementById("playBtn").addEventListener("click", () => {
-      if (!currentMed) return;
-      const player = document.getElementById("audioPlayer");
-      clearInterval(timerInterval);
-      timerInterval = setInterval(() => {
-        if (remainingSec > 0) {
-          remainingSec--;
-          updateTimerText();
-        } else {
-          clearInterval(timerInterval);
-        }
-      }, 1000);
-
-      if (currentMed.audioUrl) {
-        player.play().catch(() => speakText(currentMed.script));
+    document.getElementById("medPlayBtn").onclick = () => {
+      const m = db.meditations[activeMedIdx];
+      if (!m) return;
+      const audioEl = document.getElementById("medAudioEl");
+      if (m.audioUrl) {
+        audioEl.play().catch(() => speakKz(m.script));
       } else {
-        speakText(currentMed.script);
+        speakKz(m.script);
       }
-    });
+    };
 
-    document.getElementById("stopBtn").addEventListener("click", () => {
-      const player = document.getElementById("audioPlayer");
-      player.pause();
-      player.currentTime = 0;
+    document.getElementById("medStopBtn").onclick = () => {
+      const audioEl = document.getElementById("medAudioEl");
+      audioEl.pause();
+      audioEl.currentTime = 0;
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-      clearInterval(timerInterval);
-    });
+    };
 
     function renderMeditations() {
-      const box = document.getElementById("meditationList");
-      box.innerHTML = state.meditations.map(m => `
+      document.getElementById("meditationsGrid").innerHTML = db.meditations.map((m, i) => `
         <div class="card">
-          <div class="card-top">
-            <h3>${m.title}</h3>
-            <span class="pill">${m.duration} мин</span>
-          </div>
-          <p class="muted">${m.focus}</p>
-          <p class="muted">${m.audioUrl ? "🎧 Аудио файл/сілтеме тіркелген" : "🗣 Дауыстық жетек (TTS)"}</p>
-          <button class="btn" onclick="selectAndPlay('${m.id}')">Тыңдау</button>
+          <h4>${m.title}</h4>
+          <p class="muted">${m.focus || ""}</p>
+          <button class="btn" onclick="playMedByIdx(${i})">Тыңдау</button>
         </div>
       `).join("");
-      if (currentMed) selectMed(currentMed.id);
+      selectMed(activeMedIdx);
     }
 
-    window.selectAndPlay = function(id) {
-      selectMed(id);
-      document.getElementById("playBtn").click();
+    window.playMedByIdx = (i) => {
+      selectMed(i);
+      document.getElementById("medPlayBtn").click();
     };
 
+    // Тыныс алу
+    let breathIdx = 0;
     let breathTimer = null;
-    let activeBreath = state.breathing[0] || { title: "4-4-4-4", inhale: 4, hold: 4, exhale: 4, cycles: 5 };
 
     function renderBreathing() {
-      const box = document.getElementById("breathingList");
-      box.innerHTML = state.breathing.map((b, i) => `
+      document.getElementById("breathingGrid").innerHTML = db.breathing.map((b, i) => `
         <div class="card">
-          <div class="card-top">
-            <h3>${b.title}</h3>
-            <span class="pill">${b.cycles} цикл</span>
-          </div>
+          <h4>${b.title}</h4>
           <p class="muted">Алу: ${b.inhale}с · Ұстау: ${b.hold}с · Шығару: ${b.exhale}с</p>
-          <button class="btn secondary" onclick="chooseBreath(${i})">Таңдау</button>
+          <button class="btn secondary" onclick="pickBreath(${i})">Таңдау</button>
         </div>
       `).join("");
     }
 
-    window.chooseBreath = function(i) {
-      activeBreath = state.breathing[i];
-      document.getElementById("breathTitle").textContent = activeBreath.title;
-      document.getElementById("breathStatus").textContent = `${activeBreath.cycles} циклге дайын`;
+    window.pickBreath = (i) => {
+      breathIdx = i;
+      const b = db.breathing[i];
+      document.getElementById("breathActiveName").textContent = b.title;
+      document.getElementById("breathActiveDesc").textContent = `Алу ${b.inhale}с / Ұстау ${b.hold}с / Шығару ${b.exhale}с`;
     };
 
-    document.getElementById("startBreathBtn").addEventListener("click", () => {
+    document.getElementById("breathStartBtn").onclick = () => {
       clearTimeout(breathTimer);
-      const circle = document.getElementById("breathCircle");
-      const status = document.getElementById("breathStatus");
-      let cycle = 1;
+      const b = db.breathing[breathIdx] || { inhale: 4, hold: 4, exhale: 4, cycles: 5 };
+      const ring = document.getElementById("breathRing");
+      const desc = document.getElementById("breathActiveDesc");
+      let c = 1;
 
-      function runCycle() {
-        if (cycle > activeBreath.cycles) {
-          circle.style.transform = "scale(1)";
-          circle.textContent = "Аяқталды";
-          status.textContent = "Тыныс алу жаттығуы сәтті аяқталды.";
+      function step() {
+        if (c > b.cycles) {
+          ring.style.transform = "scale(1)";
+          ring.textContent = "Дайын";
+          desc.textContent = "Жаттығу аяқталды.";
           return;
         }
-        status.textContent = `Цикл ${cycle} / ${activeBreath.cycles}: Тыныс ал (${activeBreath.inhale}с)`;
-        circle.style.transform = "scale(1.22)";
-        circle.textContent = `Алу ${activeBreath.inhale}с`;
-
+        ring.style.transform = "scale(1.2)";
+        ring.textContent = `Алу ${b.inhale}с`;
+        desc.textContent = `Цикл ${c}/${b.cycles}: Тыныс ал`;
         breathTimer = setTimeout(() => {
-          const runExhale = () => {
-            status.textContent = `Цикл ${cycle} / ${activeBreath.cycles}: Тыныс шығар (${activeBreath.exhale}с)`;
-            circle.style.transform = "scale(0.92)";
-            circle.textContent = `Шығару ${activeBreath.exhale}с`;
-
-            breathTimer = setTimeout(() => {
-              cycle++;
-              runCycle();
-            }, activeBreath.exhale * 1000);
+          const goExhale = () => {
+            ring.style.transform = "scale(0.92)";
+            ring.textContent = `Шығару ${b.exhale}с`;
+            desc.textContent = `Цикл ${c}/${b.cycles}: Тыныс шығар`;
+            breathTimer = setTimeout(() => { c++; step(); }, b.exhale * 1000);
           };
-
-          if (activeBreath.hold > 0) {
-            circle.textContent = `Ұстау ${activeBreath.hold}с`;
-            status.textContent = `Цикл ${cycle} / ${activeBreath.cycles}: Тынысты ұста (${activeBreath.hold}с)`;
-            breathTimer = setTimeout(runExhale, activeBreath.hold * 1000);
+          if (b.hold > 0) {
+            ring.textContent = `Ұстау ${b.hold}с`;
+            desc.textContent = `Цикл ${c}/${b.cycles}: Ұста`;
+            breathTimer = setTimeout(goExhale, b.hold * 1000);
           } else {
-            runExhale();
+            goExhale();
           }
-        }, activeBreath.inhale * 1000);
+        }, b.inhale * 1000);
       }
-      runCycle();
-    });
+      step();
+    };
 
-    document.getElementById("stopBreathBtn").addEventListener("click", () => {
+    document.getElementById("breathStopBtn").onclick = () => {
       clearTimeout(breathTimer);
-      document.getElementById("breathCircle").style.transform = "scale(1)";
-      document.getElementById("breathCircle").textContent = "Тоқтатылды";
-    });
+      document.getElementById("breathRing").style.transform = "scale(1)";
+      document.getElementById("breathRing").textContent = "Тоқтады";
+    };
 
+    // Техникалар
     function renderTechniques() {
-      const box = document.getElementById("techniquesList");
-      box.innerHTML = state.techniques.map(t => `
+      document.getElementById("techniquesGrid").innerHTML = db.techniques.map(t => `
         <div class="card">
-          <h3>${t.title}</h3>
-          <p class="muted"><strong>Қолдану сәті:</strong> ${t.when}</p>
-          <p style="white-space:pre-line; font-size:13px; color:#d7e0ee;">${t.steps}</p>
+          <h4>${t.title}</h4>
+          <p style="white-space:pre-line; font-size:13px; color:#d7e2f2;">${t.steps}</p>
         </div>
       `).join("");
     }
 
-    document.getElementById("addRuleBtn").addEventListener("click", () => {
-      const stage = document.getElementById("rStage").value.trim();
-      const body = document.getElementById("rBody").value.trim();
-      if (!stage || !body) return showToast("10-30-60 кезеңі мен мәтінін толтыр.");
-      state.rule103060.push({ id: "r_" + Date.now(), stage, body });
-      saveState();
-      render103060();
-      document.getElementById("rStage").value = "";
-      document.getElementById("rBody").value = "";
-      showToast("10-30-60 бөліміне карта қосылды!");
-    });
+    // Бонус & Марапат & Кітапшалар
+    function renderBonuses() {
+      const { pct10 } = calcLessonsProgress();
+      document.getElementById("bonusUnlockStatus").textContent =
+        `Сабақ тапсырмалары көрсеткіші: ${pct10} / 10%. Барлық тапсырма орындалғанда марапат пен бонустар толық ашылады.`;
 
-    document.getElementById("addMedBtn").addEventListener("click", () => {
-      const title = document.getElementById("medTitle").value.trim();
-      const focus = document.getElementById("medFocus").value.trim() || "Трейдер тыныштығы";
-      const duration = Number(document.getElementById("medDuration").value) || 5;
-      const script = document.getElementById("medScript").value.trim();
-      const urlInput = document.getElementById("medAudioUrl").value.trim();
-      const file = document.getElementById("medAudioFile").files[0];
+      document.getElementById("bonusGrid").innerHTML = db.bonuses.map(bn => `
+        <div class="card">
+          <h4>${bn.title}</h4>
+          <p class="muted">${bn.desc}</p>
+        </div>
+      `).join("");
+    }
 
-      if (!title) return showToast("Медитация атауын жаз.");
+    // Тәлімгер (PIN: 2026)
+    document.getElementById("mentorUnlockBtn").onclick = () => {
+      const val = document.getElementById("mentorPinInput").value.trim();
+      if (val === MENTOR_PIN) {
+        document.getElementById("mentorLockBox").style.display = "none";
+        document.getElementById("mentorPanel").style.display = "block";
+        renderMentorTable();
+        notify("Тәлімгер панелі ашылды.");
+      } else {
+        notify("Код дұрыс емес.");
+      }
+    };
 
-      const finishAdd = (audioUrl) => {
-        const item = { id: "m_" + Date.now(), title, focus, duration, audioUrl, script };
-        state.meditations.unshift(item);
-        saveState();
-        renderMeditations();
-        selectMed(item.id);
-        document.getElementById("medTitle").value = "";
-        document.getElementById("medScript").value = "";
-        document.getElementById("medAudioUrl").value = "";
-        document.getElementById("medAudioFile").value = "";
-        showToast("Медитация қосылды!");
+    function renderMentorTable() {
+      document.getElementById("mentorEvalBody").innerHTML = db.evaluations.map(ev => `
+        <tr>
+          <td>${ev.name}</td>
+          <td>${ev.r103060}</td>
+          <td>${ev.lessons10}</td>
+          <td>${ev.reward}</td>
+        </tr>
+      `).join("");
+    }
+
+    document.getElementById("addEvalRowBtn").onclick = () => {
+      const name = document.getElementById("evalStudentName").value.trim();
+      const r103060 = document.getElementById("eval103060Score").value.trim() || "80%";
+      if (!name) return notify("Шәкірт атын жаз.");
+      const { pct10 } = calcLessonsProgress();
+      db.evaluations.push({
+        name,
+        r103060,
+        lessons10: `${pct10} / 10%`,
+        reward: pct10 === 10 ? "Ашылды" : "Орындалуда"
+      });
+      document.getElementById("evalStudentName").value = "";
+      document.getElementById("eval103060Score").value = "";
+      saveData();
+      renderMentorTable();
+      notify("Шәкірт бағалау кестесіне қосылды.");
+    };
+
+    document.getElementById("saveNewLessonBtn").onclick = () => {
+      const title = document.getElementById("newLesTitle").value.trim();
+      if (!title) return notify("Сабақ атауын жаз.");
+      const tasks = document.getElementById("newLesTasks").value.split("\n").map(s => s.trim()).filter(Boolean);
+      db.lessons.push({
+        title,
+        video: document.getElementById("newLesVideo").value.trim(),
+        audio: document.getElementById("newLesAudio").value.trim(),
+        tasks: tasks.length ? tasks : ["Сабақ тапсырмасын орында."],
+        done: new Array(tasks.length || 1).fill(false),
+        quizQ: document.getElementById("newLesQuizQ").value.trim(),
+        quizA: document.getElementById("newLesQuizA").value.trim(),
+        quizPassed: false
+      });
+      ["newLesTitle", "newLesVideo", "newLesAudio", "newLesTasks", "newLesQuizQ", "newLesQuizA"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+      saveData();
+      notify("Жаңа сабақ қосылды.");
+    };
+
+    document.getElementById("saveNewMedBtn").onclick = () => {
+      const title = document.getElementById("newMedTitle").value.trim();
+      if (!title) return notify("Медитация атауын жаз.");
+      const focus = document.getElementById("newMedFocus").value.trim();
+      const script = document.getElementById("newMedScript").value.trim();
+      const url = document.getElementById("newMedUrl").value.trim();
+      const file = document.getElementById("newMedFile").files[0];
+
+      const commitMed = (audioUrl) => {
+        db.meditations.unshift({ title, focus, audioUrl, script });
+        ["newMedTitle", "newMedFocus", "newMedScript", "newMedUrl", "newMedFile"].forEach(id => {
+          document.getElementById(id).value = "";
+        });
+        saveData();
+        notify("Жаңа медитация қосылды.");
       };
 
       if (file) {
-        const reader = new FileReader();
-        reader.onload = () => finishAdd(reader.result);
-        reader.readAsDataURL(file);
+        const fr = new FileReader();
+        fr.onload = () => commitMed(fr.result);
+        fr.readAsDataURL(file);
       } else {
-        finishAdd(urlInput);
+        commitMed(url);
       }
-    });
+    };
 
-    document.getElementById("addTechBtn").addEventListener("click", () => {
-      const title = document.getElementById("techTitle").value.trim();
-      const when = document.getElementById("techWhen").value.trim() || "Қажет кезде";
-      const steps = document.getElementById("techSteps").value.trim();
-      if (!title || !steps) return showToast("Техника атауы мен қадамдарын толтыр.");
-      state.techniques.unshift({ id: "t_" + Date.now(), title, when, steps });
-      saveState();
-      renderTechniques();
-      document.getElementById("techTitle").value = "";
-      document.getElementById("techSteps").value = "";
-      showToast("Техника қосылды!");
-    });
+    document.getElementById("saveNewTechBtn").onclick = () => {
+      const title = document.getElementById("newTechTitle").value.trim();
+      const steps = document.getElementById("newTechSteps").value.trim();
+      if (!title || !steps) return notify("Техника атауы мен қадамдарын толтыр.");
+      db.techniques.unshift({ title, steps });
+      document.getElementById("newTechTitle").value = "";
+      document.getElementById("newTechSteps").value = "";
+      saveData();
+      notify("Техника қосылды.");
+    };
 
-    document.getElementById("addBrBtn").addEventListener("click", () => {
-      const title = document.getElementById("brTitle").value.trim();
-      const inhale = Number(document.getElementById("brIn").value) || 4;
-      const hold = Number(document.getElementById("brHold").value) || 0;
-      const exhale = Number(document.getElementById("brOut").value) || 4;
-      const cycles = Number(document.getElementById("brCycles").value) || 5;
-      if (!title) return showToast("Тыныс жаттығуының атауын жаз.");
-      state.breathing.unshift({ id: "b_" + Date.now(), title, inhale, hold, exhale, cycles });
-      saveState();
-      renderBreathing();
-      document.getElementById("brTitle").value = "";
-      showToast("Тыныс алу жаттығуы қосылды!");
-    });
-
-    document.getElementById("addLesBtn").addEventListener("click", () => {
-      const title = document.getElementById("lesTitle").value.trim();
-      const video = document.getElementById("lesVideo").value.trim();
-      const tasks = document.getElementById("lesTasks").value.split("\n").map(s => s.trim()).filter(Boolean);
-      if (!title) return showToast("Сабақ тақырыбын жаз.");
-      state.lessons.push({
-        id: "l_" + Date.now(),
+    document.getElementById("saveNewBrBtn").onclick = () => {
+      const title = document.getElementById("newBrTitle").value.trim();
+      if (!title) return notify("Тыныс жаттығуының атауын жаз.");
+      db.breathing.unshift({
         title,
-        video,
-        tasks: tasks.length ? tasks : ["Сабақты қарап, негізгі ойды дәптерге түсір."],
-        done: []
+        inhale: Number(document.getElementById("newBrIn").value) || 4,
+        hold: Number(document.getElementById("newBrHold").value) || 0,
+        exhale: Number(document.getElementById("newBrOut").value) || 4,
+        cycles: 5
       });
-      saveState();
-      renderLessons();
-      document.getElementById("lesTitle").value = "";
-      document.getElementById("lesVideo").value = "";
-      document.getElementById("lesTasks").value = "";
-      showToast("Жаңа сабақ пен тапсырмалар қосылды!");
-    });
+      document.getElementById("newBrTitle").value = "";
+      saveData();
+      notify("Тыныс жаттығуы қосылды.");
+    };
 
-    render103060();
-    renderLessons();
-    renderMeditations();
-    renderBreathing();
-    renderTechniques();
+    document.getElementById("saveNewRuleBtn").onclick = () => {
+      const stage = document.getElementById("newRStage").value.trim();
+      const body = document.getElementById("newRBody").value.trim();
+      if (!stage || !body) return notify("10-30-60 кезеңі мен мәтінін жаз.");
+      db.rule103060.push({ stage, body });
+      document.getElementById("newRStage").value = "";
+      document.getElementById("newRBody").value = "";
+      saveData();
+      notify("10-30-60 картасы қосылды.");
+    };
+
+    document.getElementById("saveNewBonusBtn").onclick = () => {
+      const title = document.getElementById("newBonusTitle").value.trim();
+      const desc = document.getElementById("newBonusDesc").value.trim();
+      if (!title) return notify("Бонус/кітапша атауын жаз.");
+      db.bonuses.push({ title, desc });
+      document.getElementById("newBonusTitle").value = "";
+      document.getElementById("newBonusDesc").value = "";
+      saveData();
+      notify("Бонус/кітапша қосылды.");
+    };
+
+    function updateAllUI() {
+      renderMood();
+      render103060();
+      renderLessons();
+      renderMeditations();
+      renderBreathing();
+      renderTechniques();
+      renderBonuses();
+      updateFormulaBars();
+      if (document.getElementById("mentorPanel").style.display !== "none") {
+        renderMentorTable();
+      }
+    }
+
+    updateAllUI();
   </script>
 </body>
 </html>
