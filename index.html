@@ -3,2376 +3,764 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0F294A" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>ТРЕЙДЕР КОДЫ: 100% ТАБЫС ФОРМУЛАСЫ | Miracle Trading Academy</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            navy: {
-              950: '#08172B',
-              900: '#0F294A',
-              800: '#163863',
-              700: '#1F4B82',
-            },
-            gold: {
-              400: '#E5B454',
-              500: '#D49B35',
-              600: '#B57F22',
-            }
-          },
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            display: ['Montserrat', 'sans-serif'],
-          }
-        }
-      }
-    };
-  </script>
+  <title>MIRACLE TRADING — Сабақтар, Медитация және Трейдер Психологиясы</title>
   <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #131a26;
+      --card-2: #192232;
+      --text: #eef2f7;
+      --muted: #9aa7bd;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --green: #22c55e;
+      --border: rgba(255, 255, 255, 0.09);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Inter', sans-serif;
-      background-color: #08172B;
-      color: #F8FAFC;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 60px;
     }
-    h1, h2, h3, h4, .font-display {
-      font-family: 'Montserrat', sans-serif;
+    header {
+      background: rgba(15, 21, 32, 0.92);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
     }
-    /* Custom subtle scrollbar */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
     }
-    ::-webkit-scrollbar-track {
-      background: #08172B;
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), #8e6d13);
+      color: #0b0f17; font-weight: 800;
+      display: grid; place-items: center; font-size: 16px;
     }
-    ::-webkit-scrollbar-thumb {
-      background: #1F4B82;
-      border-radius: 9999px;
+    .brand h1 { font-size: 18px; letter-spacing: 0.4px; }
+    .brand p { font-size: 12px; color: var(--muted); }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    .nav-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: 0.2s;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #D49B35;
+    .nav-btn.active, .nav-btn:hover {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: #f6dc84;
     }
-    /* Breathing & Meditation Pulse Animations */
-    @keyframes auraPulse {
-      0%, 100% { transform: scale(1); opacity: 0.45; }
-      50% { transform: scale(1.16); opacity: 0.85; }
+    main { padding-top: 24px; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .hero {
+      background: linear-gradient(135deg, rgba(212,175,55,0.12), rgba(19,26,38,0.95));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 22px;
     }
-    .aura-pulse {
-      animation: auraPulse 6s ease-in-out infinite;
+    .hero h2 { font-size: 22px; margin-bottom: 6px; }
+    .hero p { color: var(--muted); font-size: 14px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
     }
-    .glass-card {
-      background: linear-gradient(145deg, rgba(15, 41, 74, 0.92), rgba(10, 28, 52, 0.96));
-      border: 1px solid rgba(212, 155, 53, 0.22);
-      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.55);
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
-    .gold-gradient-text {
-      background: linear-gradient(135deg, #F3CA73 0%, #D49B35 55%, #B57F22 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .pill {
+      font-size: 12px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: #f3d574;
+      border: 1px solid rgba(212,175,55,0.35);
+      white-space: nowrap;
+    }
+    .muted { color: var(--muted); font-size: 13px; }
+    .task-item {
+      display: flex; align-items: flex-start; gap: 8px;
+      background: var(--card-2); padding: 8px 10px; border-radius: 8px;
+      font-size: 13px;
+    }
+    .task-item input { margin-top: 3px; accent-color: var(--gold); }
+    .btn {
+      background: var(--gold);
+      color: #0b0f17;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn.secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 500;
+    }
+    .player-box {
+      background: var(--card);
+      border: 1px solid rgba(212,175,55,0.4);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .player-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+    .breath-circle {
+      width: 120px; height: 120px; border-radius: 50%;
+      margin: 14px auto;
+      background: radial-gradient(circle, rgba(212,175,55,0.35), rgba(212,175,55,0.06));
+      border: 2px solid var(--gold);
+      display: grid; place-items: center;
+      font-weight: 700; font-size: 15px; text-align: center;
+      transition: transform 1s ease;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+    label { font-size: 12px; color: var(--muted); }
+    input, textarea, select {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    textarea { min-height: 76px; resize: vertical; }
+    .video-frame {
+      width: 100%; aspect-ratio: 16 / 9;
+      border-radius: 10px; border: 1px solid var(--border);
+      background: #070a10;
+    }
+    .status-note {
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #86efac;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin-bottom: 14px;
+      display: none;
     }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-gold-500 selection:text-navy-950 pb-24 md:pb-10">
-
-  <!-- Toast Notification Banner (No alert() used anywhere) -->
-  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
-
-  <!-- Top Header -->
-  <header class="sticky top-0 z-40 bg-navy-950/95 backdrop-blur-md border-b border-gold-500/25">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
-      <!-- Brand Emblem & Title -->
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-navy-800 to-navy-950 border border-gold-500/50 flex items-center justify-center shadow-lg shrink-0">
-          <!-- Custom Golden Phoenix & Candlestick SVG Emblem -->
-          <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="32" cy="32" r="29" stroke="#D49B35" stroke-width="2.2" stroke-opacity="0.75"/>
-            <path d="M16 34C18 23 26 16 36 16C31 19 29 23 30 27C34 24 39 24 43 26C37 28 34 32 34 37C38 35 42 36 45 39C38 40 32 44 28 50C26 43 21 39 14 39C18 37 20 35 16 34Z" fill="#D49B35"/>
-            <rect x="38" y="34" width="3.5" height="12" rx="1" fill="#FFFFFF"/>
-            <line x1="39.75" y1="30" x2="39.75" y2="49" stroke="#FFFFFF" stroke-width="1.5"/>
-            <rect x="45" y="27" width="3.5" height="15" rx="1" fill="#D49B35"/>
-            <line x1="46.75" y1="22" x2="46.75" y2="46" stroke="#D49B35" stroke-width="1.5"/>
-            <path d="M22 48L48 20M48 20H41M48 20V27" stroke="#E5B454" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
+<body>
+  <header>
+    <div class="wrap top-bar">
+      <div class="brand">
+        <div class="brand-badge">MT</div>
         <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <span class="text-[11px] font-display font-bold tracking-widest uppercase text-gold-400">MIRACLE TRADING ACADEMY</span>
-            <span class="hidden sm:inline-block text-xs text-slate-400">• Жарық Толқын</span>
-          </div>
-          <h1 class="text-sm sm:text-lg font-display font-extrabold tracking-tight text-white leading-tight">
-            ТРЕЙДЕР КОДЫ: <span class="gold-gradient-text">100% ТАБЫС ФОРМУЛАСЫ</span>
-          </h1>
+          <h1>MIRACLE TRADING</h1>
+          <p>Сабақтар, Медитация, Тыныс алу және Трейдер Психологиясы</p>
         </div>
       </div>
-
-      <!-- Status & XP Pill + Date -->
-      <div class="flex items-center gap-2 sm:gap-3">
-        <div class="hidden lg:flex items-center gap-2 bg-navy-900/90 border border-gold-500/30 rounded-xl px-3 py-1.5 text-xs">
-          <span class="text-slate-300">Күні:</span>
-          <input type="date" id="active-date-picker" class="bg-transparent text-gold-400 font-semibold focus:outline-none cursor-pointer" />
-        </div>
-        <div class="flex items-center gap-2 bg-navy-900 border border-gold-500/40 rounded-xl px-3 py-1.5">
-          <span class="text-gold-400 text-sm">★</span>
-          <div class="text-right">
-            <div class="text-[10px] uppercase tracking-wider text-slate-400 leading-none">Тәртіп XP</div>
-            <div id="header-xp" class="text-xs sm:text-sm font-display font-bold text-white leading-tight">0 XP • 1 күн</div>
-          </div>
-        </div>
-      </div>
+      <nav id="nav">
+        <button class="nav-btn active" data-tab="lessons">Сабақтар</button>
+        <button class="nav-btn" data-tab="meditation">Медитация</button>
+        <button class="nav-btn" data-tab="breathing">Тыныс алу</button>
+        <button class="nav-btn" data-tab="techniques">Техникалар</button>
+        <button class="nav-btn" data-tab="mentor">Тәлімгер</button>
+      </nav>
     </div>
-
-    <!-- Navigation Tabs -->
-    <nav class="max-w-7xl mx-auto px-4 sm:px-6 overflow-x-auto no-scrollbar border-t border-white/5">
-      <div class="flex items-center gap-1 sm:gap-2 py-2 min-w-max">
-        <button data-tab="dashboard" class="nav-btn active-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-gold-500 text-navy-950 shadow">
-          <span>📊</span> Басты / 60-30-10
-        </button>
-        <button data-tab="journal" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 text-slate-300 hover:bg-navy-800">
-          <span>📒</span> Трейдер Журналы
-        </button>
-        <button data-tab="contract" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 text-slate-300 hover:bg-navy-800">
-          <span>📜</span> Келісімшарт
-        </button>
-        <button data-tab="meditation" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 text-slate-300 hover:bg-navy-800">
-          <span>🧘</span> Тыныс & Медитация
-        </button>
-        <button data-tab="review" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 text-slate-300 hover:bg-navy-800">
-          <span>🏆</span> Қорытынды & Бонус
-        </button>
-        <button data-tab="mentor" class="nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 text-slate-300 hover:bg-navy-800">
-          <span>⚙️</span> Тәлімгер
-        </button>
-      </div>
-    </nav>
   </header>
 
-  <!-- Active Contract Warning Banner (Dynamic) -->
-  <div id="contract-alert-bar" class="max-w-7xl mx-auto px-4 sm:px-6 pt-4"></div>
+  <main class="wrap">
+    <div id="toast" class="status-note"></div>
 
-  <!-- Main Content Container -->
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-4 space-y-6">
-
-    <!-- ==================== TAB 1: DASHBOARD ==================== -->
-    <section id="tab-dashboard" class="tab-panel space-y-6">
-
-      <!-- Top Row: Mood/Energy Scale + Osho Zen Daily Reflection -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        
-        <!-- 1) Daily Mood & Energy Check-in Scale (1-10) -->
-        <div class="lg:col-span-5 glass-card rounded-2xl p-5 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-xs font-display font-bold uppercase tracking-wider text-gold-400">Күнделікті Ішкі Күй Диагностикасы</span>
-              <span id="mood-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-navy-800 text-gold-400 border border-gold-500/30">7 / 10</span>
-            </div>
-            <h2 class="text-lg font-display font-bold text-white mb-1">Бүгінгі көңіл-күй мен энергия деңгейің қандай?</h2>
-            <p class="text-xs text-slate-300 mb-4">«Энергиям төмен немесе ашулы сәтте сауда терминалын ашпаймын» — Трейдер серті.</p>
-
-            <!-- 1-10 Interactive Buttons -->
-            <div id="mood-scale-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5 mb-3"></div>
-
-            <div id="mood-advice-box" class="rounded-xl p-3 bg-navy-950/80 border border-white/10 text-xs text-slate-200 leading-relaxed"></div>
-          </div>
-
-          <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
-            <span>Ұйқы қанды ма?</span>
-            <div class="flex gap-2">
-              <button id="sleep-yes" onclick="setSleepStatus(true)" class="px-3 py-1 rounded-lg border border-white/15 font-semibold transition">Иә, сергекпін</button>
-              <button id="sleep-no" onclick="setSleepStatus(false)" class="px-3 py-1 rounded-lg border border-white/15 font-semibold transition">Жоқ, демалыс керек</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- 2) Osho Zen Style Daily Card (Күн үндеуі / Послание дня) -->
-        <div class="lg:col-span-7 glass-card rounded-2xl p-5 relative overflow-hidden flex flex-col justify-between">
-          <div class="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-gold-500/10 blur-2xl pointer-events-none"></div>
-          <div>
-            <div class="flex items-center justify-between gap-2 flex-wrap mb-3">
-              <div class="flex items-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-gold-400 animate-ping"></span>
-                <span class="text-xs font-display font-bold uppercase tracking-wider text-gold-400">Күн үндеуі • Osho Zen & Трейдер Даналығы</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <button onclick="openCustomQuoteModal()" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-navy-800 hover:bg-navy-700 text-slate-200 border border-white/10 transition">
-                  + Өз үндеуіңді қосу
-                </button>
-                <button onclick="drawNewDailyCard()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-gold-500 hover:bg-gold-400 text-navy-950 transition shadow">
-                  ✨ Жаңа үндеу алу
-                </button>
-              </div>
-            </div>
-
-            <div class="rounded-2xl bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 border border-gold-500/35 p-5 my-2">
-              <div class="flex items-center justify-between mb-2">
-                <span id="zen-card-category" class="text-[11px] font-bold uppercase tracking-widest text-gold-400">ІШКІ ТЫНЫШТЫҚ</span>
-                <span id="zen-card-number" class="text-xs text-slate-400 font-mono">#01</span>
-              </div>
-              <h3 id="zen-card-title" class="text-lg sm:text-xl font-display font-extrabold text-white mb-2">Нарық — сенің жауың емес, айнаң</h3>
-              <p id="zen-card-text" class="text-sm text-slate-200 leading-relaxed italic">
-                «Мұхитпен күрескен адам тұншығады, ал толқынды сезініп, желкенін дұрыс құрған адам жағаға жетеді. Бүгін бағаны жеңуге емес, өз күйіңді бақылауға назар аудар.»
-              </p>
-            </div>
-          </div>
-
-          <div class="flex items-center justify-between flex-wrap gap-2 text-xs text-slate-300 mt-2">
-            <span>«Тәртіпке бағынған құл болмайды, тәртіпсіз ел болмайды»</span>
-            <span class="text-gold-400 font-semibold">100% Табыс Коды</span>
-          </div>
-        </div>
+    <!-- САБАҚТАР -->
+    <section id="lessons" class="section active">
+      <div class="hero">
+        <h2>Сабақтар және Тапсырмалар</h2>
+        <p>Видео сабақтарды қарап, әр сабақтың тапсырмаларын белгілеп отыр. Жаңа сабақ пен тапсырмаларды Тәлімгер бөлімінен үнемі қосуға болады.</p>
       </div>
-
-      <!-- Overall 100% Progress Overview Bar -->
-      <div class="glass-card rounded-2xl p-5">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
-          <div>
-            <h2 class="text-base sm:text-lg font-display font-bold text-white">Бүгінгі 100% Табыс Формуласының Орындалуы</h2>
-            <p class="text-xs text-slate-300">Кіші қадамдар арқылы үлкен тәртіп қалыптасады: VQ (60%) + EQ (30%) + IQ (10%)</p>
-          </div>
-          <div class="flex items-center gap-3">
-            <div class="text-right">
-              <div class="text-xs text-slate-400">Жалпы күндік көрсеткіш</div>
-              <div id="total-score-text" class="text-2xl font-display font-extrabold gold-gradient-text">0%</div>
-            </div>
-            <button onclick="switchTab('review')" class="px-4 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-display font-bold text-xs sm:text-sm transition shadow">
-              Кешкі қорытынды →
-            </button>
-          </div>
-        </div>
-
-        <!-- Segmented Progress Bar -->
-        <div class="w-full h-4 bg-navy-950 rounded-full overflow-hidden p-0.5 border border-white/10 flex gap-1">
-          <div id="bar-vq" class="h-full bg-gradient-to-r from-amber-400 to-gold-500 rounded-l-full transition-all duration-500" style="width: 0%"></div>
-          <div id="bar-eq" class="h-full bg-gradient-to-r from-sky-400 to-blue-500 transition-all duration-500" style="width: 0%"></div>
-          <div id="bar-iq" class="h-full bg-gradient-to-r from-emerald-400 to-teal-500 rounded-r-full transition-all duration-500" style="width: 0%"></div>
-        </div>
-        <div class="grid grid-cols-3 gap-2 mt-3 text-xs">
-          <div class="flex items-center justify-between bg-navy-950/70 px-3 py-2 rounded-xl border border-gold-500/20">
-            <span class="text-gold-400 font-bold">VQ 60% Энергия</span>
-            <span id="stat-vq" class="font-display font-bold text-white">0 / 60%</span>
-          </div>
-          <div class="flex items-center justify-between bg-navy-950/70 px-3 py-2 rounded-xl border border-sky-500/20">
-            <span class="text-sky-400 font-bold">EQ 30% Тәртіп</span>
-            <span id="stat-eq" class="font-display font-bold text-white">0 / 30%</span>
-          </div>
-          <div class="flex items-center justify-between bg-navy-950/70 px-3 py-2 rounded-xl border border-emerald-500/20">
-            <span class="text-emerald-400 font-bold">IQ 10% Стратегия</span>
-            <span id="stat-iq" class="font-display font-bold text-white">0 / 10%</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3) 60-30-10 Micro-Steps Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-
-        <!-- COLUMN 1: VQ 60% ENERGY -->
-        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between border-t-4 border-t-gold-500">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="px-2.5 py-1 rounded-lg bg-gold-500/20 text-gold-400 font-display font-extrabold text-xs">VQ — 60% ЭНЕРГИЯ</span>
-              <span id="vq-sub-pct" class="text-xs font-bold text-slate-300">0% орындалды</span>
-            </div>
-            <h3 class="text-base font-display font-bold text-white mb-1">Ішкі Қозғалтқышты Басқару</h3>
-            <p class="text-xs text-slate-400 mb-4">Энергияны сарқымау, сақтау және көбейтуге арналған күнделікті кіші қадамдар.</p>
-
-            <!-- 3 Sub-blocks of VQ -->
-            <div class="space-y-4">
-              <!-- Sub-block 1: Сарқымау үшін -->
-              <div class="bg-navy-950/75 rounded-xl p-3.5 border border-white/10">
-                <div class="flex items-center justify-between mb-2">
-                  <span class="text-xs font-display font-bold text-rose-300">1. Сарқымау үшін (Қара тесіктерден қорғау)</span>
-                  <button onclick="quickAddTask('vq_drain')" class="text-[11px] text-gold-400 hover:underline font-semibold">+ Қосу</button>
-                </div>
-                <div id="list-vq_drain" class="space-y-2"></div>
-              </div>
-
-              <!-- Sub-block 2: Сақтау үшін -->
-              <div class="bg-navy-950/75 rounded-xl p-3.5 border border-white/10">
-                <div class="flex items-center justify-between mb-2">
-                  <span class="text-xs font-display font-bold text-amber-300">2. Сақтау үшін (Нөлдік бейтарап күй)</span>
-                  <button onclick="quickAddTask('vq_save')" class="text-[11px] text-gold-400 hover:underline font-semibold">+ Қосу</button>
-                </div>
-                <div id="list-vq_save" class="space-y-2"></div>
-              </div>
-
-              <!-- Sub-block 3: Көбейту үшін -->
-              <div class="bg-navy-950/75 rounded-xl p-3.5 border border-white/10">
-                <div class="flex items-center justify-between mb-2">
-                  <span class="text-xs font-display font-bold text-emerald-300">3. Көбейту үшін (Қуат көздері)</span>
-                  <button onclick="quickAddTask('vq_grow')" class="text-[11px] text-gold-400 hover:underline font-semibold">+ Қосу</button>
-                </div>
-                <div id="list-vq_grow" class="space-y-2"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- COLUMN 2: EQ 30% DISCIPLINE & EMOTION -->
-        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between border-t-4 border-t-sky-400">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="px-2.5 py-1 rounded-lg bg-sky-500/20 text-sky-300 font-display font-extrabold text-xs">EQ — 30% ТӘРТІП ПЕН ЭМОЦИЯ</span>
-              <span id="eq-sub-pct" class="text-xs font-bold text-slate-300">0% орындалды</span>
-            </div>
-            <h3 class="text-base font-display font-bold text-white mb-1">Ішкі Бастықты Ояту</h3>
-            <p class="text-xs text-slate-400 mb-4">Бүгін қандай әрекеттер жасаймын және неден саналы түрде тыйыламын?</p>
-
-            <div class="space-y-4">
-              <!-- Sub-block 1: Жасайтын әрекеттер -->
-              <div class="bg-navy-950/75 rounded-xl p-3.5 border border-white/10">
-                <div class="flex items-center justify-between mb-2">
-                  <span class="text-xs font-display font-bold text-sky-300">1. Жасайтын әрекеттер (Тәртіп қадамдары)</span>
-                  <button onclick="quickAddTask('eq_do')" class="text-[11px] text-gold-400 hover:underline font-semibold">+ Қосу</button>
-                </div>
-                <div id="list-eq_do" class="space-y-2"></div>
-              </div>
-
-              <!-- Sub-block 2: Тыйылатын әрекеттер -->
-              <div class="bg-navy-950/75 rounded-xl p-3.5 border border-white/10">
-                <div class="flex items-center justify-between mb-2">
-                  <span class="text-xs font-display font-bold text-amber-300">2. Тыйылатын әрекеттер (Стоп-кран сүзгісі)</span>
-                  <button onclick="quickAddTask('eq_avoid')" class="text-[11px] text-gold-400 hover:underline font-semibold">+ Қосу</button>
-                </div>
-                <div id="list-eq_avoid" class="space-y-2"></div>
-              </div>
-
-              <!-- Quick Stop-Kran Emergency Button -->
-              <div class="rounded-xl p-3.5 bg-gradient-to-r from-rose-950/80 to-navy-950 border border-rose-500/35">
-                <div class="flex items-center justify-between gap-2">
-                  <div>
-                    <div class="text-xs font-display font-bold text-rose-300">Эмоция көтерілді ме?</div>
-                    <div class="text-[11px] text-slate-300">Қолды тышқаннан ал! 4-4-4-4 тынысын іске қос.</div>
-                  </div>
-                  <button onclick="triggerStopKran()" class="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shrink-0 transition shadow">
-                    🛑 СТОП-КРАН
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- COLUMN 3: IQ 10% STRATEGY & TRADE LOG -->
-        <div class="glass-card rounded-2xl p-5 flex flex-col justify-between border-t-4 border-t-emerald-400">
-          <div class="space-y-4">
-            <div>
-              <div class="flex items-center justify-between mb-2">
-                <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-display font-extrabold text-xs">IQ — 10% СТРАТЕГИЯ</span>
-                <span id="iq-sub-pct" class="text-xs font-bold text-slate-300">0% орындалды</span>
-              </div>
-              <h3 class="text-base font-display font-bold text-white mb-1">Сауда Алгоритмі және Мәміле Журналы</h3>
-              <p class="text-xs text-slate-400 mb-3">10% стратегия — 60% энергия мен 30% тәртіп бар кезде ғана дәл жұмыс істейді.</p>
-
-              <!-- Daily Strategy Checklist -->
-              <div class="bg-navy-950/75 rounded-xl p-3.5 border border-white/10">
-                <div class="flex items-center justify-between mb-2">
-                  <span class="text-xs font-display font-bold text-emerald-300">Сауда алдындағы алгоритм</span>
-                  <button onclick="quickAddTask('iq_strat')" class="text-[11px] text-gold-400 hover:underline font-semibold">+ Қосу</button>
-                </div>
-                <div id="list-iq_strat" class="space-y-2"></div>
-              </div>
-            </div>
-
-            <!-- Live Trade Logger Guarded by Contract Limits -->
-            <div class="bg-navy-950/85 rounded-xl p-3.5 border border-gold-500/25">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-xs font-display font-bold text-gold-400">Бүгінгі мәмілелер (Жылдам тіркеу)</span>
-                <div class="flex items-center gap-2">
-                  <span id="trade-limit-counter" class="text-xs font-mono font-bold px-2 py-0.5 rounded bg-navy-800 text-white">0 / 2 мәміле</span>
-                  <button type="button" onclick="switchTab('journal')" class="text-[11px] text-gold-400 hover:underline font-semibold">Толық журнал →</button>
-                </div>
-              </div>
-
-              <!-- Trade Form -->
-              <form id="trade-log-form" onsubmit="addTradeLog(event)" class="space-y-2 mt-2">
-                <div class="grid grid-cols-2 gap-2">
-                  <input type="text" id="trade-pair" placeholder="Актив (XAUUSD, EURUSD)" required class="w-full px-2.5 py-1.5 rounded-lg bg-navy-900 border border-white/15 text-xs text-white placeholder-slate-400 focus:border-gold-500 focus:outline-none" />
-                  <select id="trade-dir" class="w-full px-2.5 py-1.5 rounded-lg bg-navy-900 border border-white/15 text-xs text-white focus:border-gold-500 focus:outline-none">
-                    <option value="Buy">Buy (Сатып алу)</option>
-                    <option value="Sell">Sell (Сату)</option>
-                  </select>
-                </div>
-                <div class="grid grid-cols-3 gap-2">
-                  <input type="number" step="0.01" id="trade-risk" placeholder="Тәуекел ($)" required class="w-full px-2.5 py-1.5 rounded-lg bg-navy-900 border border-white/15 text-xs text-white placeholder-slate-400 focus:border-gold-500 focus:outline-none" />
-                  <select id="trade-result" class="w-full px-2.5 py-1.5 rounded-lg bg-navy-900 border border-white/15 text-xs text-white focus:border-gold-500 focus:outline-none">
-                    <option value="TP">TP (+Пайда)</option>
-                    <option value="SL">SL (-Стоп)</option>
-                    <option value="BE">BE (0-ге жабу)</option>
-                  </select>
-                  <input type="number" step="0.01" id="trade-pnl" placeholder="Нәтиже ($)" required class="w-full px-2.5 py-1.5 rounded-lg bg-navy-900 border border-white/15 text-xs text-white placeholder-slate-400 focus:border-gold-500 focus:outline-none" />
-                </div>
-                <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer pt-1">
-                  <input type="checkbox" id="trade-disciplined" checked class="rounded accent-gold-500 w-4 h-4" />
-                  <span>SL/TP алдын ала қойылды, эмоциясыз кірдім</span>
-                </label>
-                <button type="submit" id="add-trade-btn" class="w-full py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-display font-bold text-xs transition shadow">
-                  + Мәмілені тіркеу
-                </button>
-              </form>
-
-              <!-- Today's Logged Trades List -->
-              <div id="today-trades-list" class="mt-3 space-y-1.5 max-h-40 overflow-y-auto"></div>
-            </div>
-          </div>
-        </div>
-
-      </div>
+      <div id="lessonsList" class="grid"></div>
     </section>
 
-    <!-- ==================== NEW TAB: TRADER'S JOURNAL (ТРЕЙДЕР ЖУРНАЛЫ) ==================== -->
-    <section id="tab-journal" class="tab-panel hidden space-y-6">
-      
-      <!-- 1. Live Journal KPI Summary Cards -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="glass-card rounded-2xl p-4 border-l-4 border-l-gold-500">
-          <div class="text-xs text-slate-400 font-semibold">Жалпы мәміле саны</div>
-          <div id="j-stat-total" class="text-2xl font-display font-extrabold text-white mt-1">0</div>
-          <div id="j-stat-tp-sl" class="text-[11px] text-slate-300 mt-1">0 TP • 0 SL • 0 BE</div>
-        </div>
-
-        <div class="glass-card rounded-2xl p-4 border-l-4 border-l-emerald-400">
-          <div class="text-xs text-slate-400 font-semibold">Таза нәтиже (Net PnL)</div>
-          <div id="j-stat-pnl" class="text-2xl font-display font-extrabold text-emerald-400 mt-1">$0.00</div>
-          <div class="text-[11px] text-slate-300 mt-1">Барлық тіркелген мәмілелер</div>
-        </div>
-
-        <div class="glass-card rounded-2xl p-4 border-l-4 border-l-sky-400">
-          <div class="text-xs text-slate-400 font-semibold">Winrate (TP үлесі)</div>
-          <div id="j-stat-winrate" class="text-2xl font-display font-extrabold text-sky-400 mt-1">0%</div>
-          <div class="text-[11px] text-slate-300 mt-1">Жүйелі статистика</div>
-        </div>
-
-        <div class="glass-card rounded-2xl p-4 border-l-4 border-l-amber-400">
-          <div class="text-xs text-slate-400 font-semibold">Тәртіп индексі (EQ)</div>
-          <div id="j-stat-discipline" class="text-2xl font-display font-extrabold gold-gradient-text mt-1">100%</div>
-          <div class="text-[11px] text-slate-300 mt-1">Ережемен ашылған мәміле</div>
-        </div>
+    <!-- МЕДИТАЦИЯ -->
+    <section id="meditation" class="section">
+      <div class="hero">
+        <h2>Медитация бөлімі (Аудио + Дауыстық жетек)</h2>
+        <p>Өз дауысыңмен жазылған аудио файлды немесе сілтемені қоссаң, ойнатқыштан тікелей ойнайды. Аудио файл болмаса, кіріктірілген дауыстық жетек сөйлейді.</p>
       </div>
 
-      <!-- 2. Contract Guard Banner inside Journal -->
-      <div id="journal-contract-banner"></div>
-
-      <!-- 3. Main Grid: New Trade Entry Form + Daily End-of-Day Reflection -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        
-        <!-- Detailed New Trade Form -->
-        <div class="lg:col-span-7 glass-card rounded-2xl p-6 border border-gold-500/35">
-          <div class="flex items-center justify-between flex-wrap gap-2 pb-3 border-b border-white/10">
-            <div>
-              <span class="text-xs font-display font-bold uppercase tracking-wider text-gold-400">Саналы Тіркеу • 4.2 Бөлім</span>
-              <h2 class="text-lg font-display font-extrabold text-white mt-0.5">Жаңа мәміле тіркеу</h2>
-            </div>
-            <span id="j-form-limit-badge" class="px-3 py-1 rounded-xl bg-navy-950 border border-gold-500/30 text-xs font-mono font-bold text-gold-400">
-              Бүгінгі мәміле: 0 / 2
-            </span>
-          </div>
-
-          <form id="full-journal-form" onsubmit="submitFullJournalTrade(event)" class="space-y-4 mt-4 text-xs sm:text-sm">
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Күні:</label>
-                <input type="date" id="jf-date" required class="w-full px-3 py-2 rounded-xl bg-navy-950 border border-white/15 text-xs text-white focus:border-gold-500 focus:outline-none" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Уақыты / Сессия:</label>
-                <input type="time" id="jf-time" required class="w-full px-3 py-2 rounded-xl bg-navy-950 border border-white/15 text-xs text-white focus:border-gold-500 focus:outline-none" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Актив (Құрал):</label>
-                <input type="text" id="jf-pair" list="asset-suggestions" placeholder="XAUUSD, BTCUSD..." required class="w-full px-3 py-2 rounded-xl bg-navy-950 border border-white/15 text-xs text-white uppercase focus:border-gold-500 focus:outline-none" />
-                <datalist id="asset-suggestions">
-                  <option value="XAUUSD">
-                  <option value="EURUSD">
-                  <option value="GBPUSD">
-                  <option value="BTCUSD">
-                  <option value="US100">
-                  <option value="USDJPY">
-                </datalist>
-              </div>
-            </div>
-
-            <!-- Direction & Result Type Toggles -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Бағыты (Buy / Sell):</label>
-                <input type="hidden" id="jf-dir" value="Buy" />
-                <div class="grid grid-cols-2 gap-2">
-                  <button type="button" id="jf-dir-buy" onclick="setJournalDirection('Buy')" class="py-2 rounded-xl font-display font-bold text-xs bg-emerald-500 text-navy-950 border border-emerald-400 transition">
-                    ▲ BUY (Сатып алу)
-                  </button>
-                  <button type="button" id="jf-dir-sell" onclick="setJournalDirection('Sell')" class="py-2 rounded-xl font-display font-bold text-xs bg-navy-950 text-slate-300 border border-white/15 hover:border-rose-400 transition">
-                    ▼ SELL (Сату)
-                  </button>
-                </div>
-              </div>
-
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Нәтиже түрі (TP / SL / BE):</label>
-                <input type="hidden" id="jf-result" value="TP" />
-                <div class="grid grid-cols-3 gap-2">
-                  <button type="button" id="jf-res-tp" onclick="setJournalResult('TP')" class="py-2 rounded-xl font-display font-bold text-xs bg-emerald-500/25 text-emerald-300 border border-emerald-400 transition">
-                    TP (+Пайда)
-                  </button>
-                  <button type="button" id="jf-res-sl" onclick="setJournalResult('SL')" class="py-2 rounded-xl font-display font-bold text-xs bg-navy-950 text-slate-300 border border-white/15 transition">
-                    SL (-Стоп)
-                  </button>
-                  <button type="button" id="jf-res-be" onclick="setJournalResult('BE')" class="py-2 rounded-xl font-display font-bold text-xs bg-navy-950 text-slate-300 border border-white/15 transition">
-                    BE (0)
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Lot, Risk, PnL -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Лот көлемі:</label>
-                <input type="text" id="jf-lot" placeholder="Мысалы: 0.03" value="0.03" class="w-full px-3 py-2 rounded-xl bg-navy-950 border border-white/15 text-xs text-white focus:border-gold-500 focus:outline-none" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Тәуекел ($ немесе %):</label>
-                <input type="number" step="0.01" id="jf-risk" placeholder="9" required class="w-full px-3 py-2 rounded-xl bg-navy-950 border border-white/15 text-xs text-white focus:border-gold-500 focus:outline-none" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Нақты нәтиже сомасы ($):</label>
-                <input type="number" step="0.01" id="jf-pnl" placeholder="36 немесе -9" required class="w-full px-3 py-2 rounded-xl bg-navy-950 border border-white/15 text-xs text-white font-bold focus:border-gold-500 focus:outline-none" />
-              </div>
-            </div>
-
-            <!-- Pre-trade VQ/EQ State (1-10) & Rule Adherence -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-navy-950/80 p-3.5 rounded-xl border border-white/10">
-              <div>
-                <div class="flex justify-between items-center mb-1.5">
-                  <label class="text-xs font-semibold text-gold-400">Сауда алдындағы ішкі күй (VQ/EQ):</label>
-                  <span id="jf-state-val" class="text-xs font-display font-bold text-white px-2 py-0.5 rounded bg-navy-800">8 / 10</span>
-                </div>
-                <input type="range" id="jf-state" min="1" max="10" value="8" oninput="document.getElementById('jf-state-val').textContent = this.value + ' / 10'" class="w-full accent-gold-500 cursor-pointer" />
-                <div class="flex justify-between text-[10px] text-slate-400 mt-0.5">
-                  <span>1 (Шаршаңқы/Ашулы)</span>
-                  <span>10 (Нөлдік сабыр)</span>
-                </div>
-              </div>
-
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Ереже сақталды ма?</label>
-                <input type="hidden" id="jf-rule" value="yes" />
-                <div class="grid grid-cols-2 gap-2">
-                  <button type="button" id="jf-rule-yes" onclick="setJournalRule('yes')" class="py-2 px-2 rounded-xl text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400 transition">
-                    ✅ Иә — тәртіппен кірдім
-                  </button>
-                  <button type="button" id="jf-rule-no" onclick="setJournalRule('no')" class="py-2 px-2 rounded-xl text-[11px] font-bold bg-navy-900 text-slate-400 border border-white/15 transition">
-                    ⚠️ Жоқ — эмоция болды
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Analysis / Takeaway Note -->
-            <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Қысқаша талдау / Сабақ (Неге кірдім? Не түйдім?):</label>
-              <textarea id="jf-note" rows="2" placeholder="Мысалы: Жоспар бойынша деңгейден сетап күттім, SL/TP алдын ала қойылды, эмоциясыз жабылды..." class="w-full px-3.5 py-2 rounded-xl bg-navy-950 border border-white/15 text-xs text-white focus:border-gold-500 focus:outline-none"></textarea>
-            </div>
-
-            <button type="submit" id="jf-submit-btn" class="w-full py-3 rounded-xl bg-gradient-to-r from-gold-500 to-amber-500 hover:from-gold-400 hover:to-amber-400 text-navy-950 font-display font-extrabold text-xs sm:text-sm transition shadow-lg">
-              📒 Мәмілені журналға тіркеу (+25 XP)
-            </button>
-          </form>
-        </div>
-
-        <!-- Right Column: Daily End-of-Day Reflection + Quick Rules Reminder -->
-        <div class="lg:col-span-5 space-y-5">
-          <div class="glass-card rounded-2xl p-6 space-y-4">
-            <div>
-              <span class="text-xs font-display font-bold uppercase tracking-wider text-gold-400">Күнделікті Қорытынды</span>
-              <h3 class="text-lg font-display font-bold text-white mt-0.5">Күн соңындағы қорытынды ой</h3>
-              <p class="text-xs text-slate-300 mt-1">Таңдалған күн (<span id="j-reflection-date-label" class="text-gold-400 font-semibold"></span>) бойынша не дұрыс жасағаныңды және неден сабақ алғаныңды жазып бекіт.</p>
-            </div>
-
-            <textarea id="j-daily-reflection" rows="5" placeholder="Бүгін нарық маған не үйретті? Ішкі күйім мен тәртібім қалай болды?" class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-xs sm:text-sm text-white focus:border-gold-500 focus:outline-none"></textarea>
-
-            <button type="button" onclick="saveJournalReflection()" class="w-full py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-gold-400 border border-gold-500/40 font-display font-bold text-xs transition">
-              💾 Күндік қорытынды ойды сақтау
-            </button>
-          </div>
-
-          <div class="glass-card rounded-2xl p-5 border border-sky-500/25">
-            <h4 class="text-xs font-display font-bold uppercase tracking-wider text-sky-400 mb-2">Марк Дуглас & Тәртіп Ескертпесі</h4>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              «Трейдер журналы — сенің шынайы айнаң. Тіпті ереже бұзылған мәмілені де жасырмай, адал тіркесең (<span class="text-gold-400 font-semibold">+5 XP адалдық бонусы</span>), қателіктің түп-тамырын көріп, оны қайталамайтын боласың.»
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- 4. Filter, Search, CSV Export & Journal History List -->
-      <div class="glass-card rounded-2xl p-6 space-y-4">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-white/10">
+      <div class="player-box">
+        <div class="card-top">
           <div>
-            <h3 class="text-lg font-display font-bold text-white">Мәмілелер Тарихы мен Талдау Журналы</h3>
-            <p class="text-xs text-slate-400">Барлық күндердегі мәмілелерді сүзгіден өткізіп, Excel (CSV) форматында жүктеп алуға болады.</p>
+            <h3 id="activeMedTitle">Медитация таңдаңыз</h3>
+            <p class="muted" id="activeMedFocus"></p>
           </div>
-          <button type="button" onclick="exportJournalCSV()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-display font-bold text-xs transition shadow self-start md:self-auto">
-            📥 CSV (Excel) жүктеу
-          </button>
+          <span class="pill" id="activeMedDuration">0 мин</span>
         </div>
-
-        <!-- Filters & Search -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="flex flex-wrap gap-1.5" id="journal-filter-group">
-            <button type="button" data-filter="all" onclick="setJournalFilter('all')" class="j-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-gold-500 text-navy-950">Барлығы</button>
-            <button type="button" data-filter="today" onclick="setJournalFilter('today')" class="j-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-navy-900 text-slate-300 border border-white/10">Бүгінгі</button>
-            <button type="button" data-filter="tp" onclick="setJournalFilter('tp')" class="j-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-navy-900 text-slate-300 border border-white/10">Тек TP</button>
-            <button type="button" data-filter="sl" onclick="setJournalFilter('sl')" class="j-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-navy-900 text-slate-300 border border-white/10">Тек SL</button>
-            <button type="button" data-filter="broken" onclick="setJournalFilter('broken')" class="j-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-navy-900 text-slate-300 border border-white/10">Тәртіп бұзылған</button>
-          </div>
-
-          <div class="w-full sm:w-64">
-            <input type="text" id="journal-search-input" oninput="renderJournalEntries()" placeholder="Актив немесе жазба бойынша іздеу..." class="w-full px-3.5 py-1.5 rounded-xl bg-navy-950 border border-white/15 text-xs text-white placeholder-slate-400 focus:border-gold-500 focus:outline-none" />
-          </div>
+        <p class="muted" id="activeMedScript" style="margin-top:10px;"></p>
+        <audio id="audioPlayer" controls style="width:100%; margin-top:12px;"></audio>
+        <div class="player-controls">
+          <button class="btn" id="playBtn">▶ Ойнату / Дауыс</button>
+          <button class="btn secondary" id="stopBtn">⏹ Тоқтату</button>
+          <span class="muted" id="timerDisplay">Таймер: 00:00</span>
         </div>
-
-        <!-- Desktop Table View -->
-        <div class="hidden md:block overflow-x-auto">
-          <table class="w-full text-left text-xs border-collapse">
-            <thead>
-              <tr class="border-b border-white/15 text-gold-400 font-display uppercase tracking-wider text-[11px]">
-                <th class="py-3 px-2">Күні / Уақыты</th>
-                <th class="py-3 px-2">Актив</th>
-                <th class="py-3 px-2">Бағыты</th>
-                <th class="py-3 px-2">Лот / Тәуекел</th>
-                <th class="py-3 px-2">Нәтиже</th>
-                <th class="py-3 px-2">VQ/EQ Күй</th>
-                <th class="py-3 px-2">Тәртіп</th>
-                <th class="py-3 px-2">Талдау / Сабақ</th>
-                <th class="py-3 px-2 text-right">Әрекет</th>
-              </tr>
-            </thead>
-            <tbody id="journal-desktop-tbody" class="divide-y divide-white/10 text-slate-200"></tbody>
-          </table>
-        </div>
-
-        <!-- Mobile Cards View -->
-        <div id="journal-mobile-cards" class="md:hidden space-y-3"></div>
       </div>
 
+      <div id="meditationList" class="grid"></div>
     </section>
 
-    <!-- ==================== TAB 2: STRICT CONTRACT ==================== -->
-    <section id="tab-contract" class="tab-panel hidden space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        
-        <!-- Contract Form -->
-        <div class="lg:col-span-7 glass-card rounded-2xl p-6 border border-gold-500/40">
-          <div class="flex items-center justify-between flex-wrap gap-2 pb-4 border-b border-white/10">
-            <div>
-              <span class="text-xs font-display font-bold uppercase tracking-widest text-gold-400">ӨЗ-ӨЗІҢМЕН АДАЛ КЕЛІСІМ</span>
-              <h2 class="text-xl font-display font-extrabold text-white mt-0.5">Трейдердің Қатаң Келісімшарты</h2>
-            </div>
-            <span id="contract-signed-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-gold-400 border border-gold-500/40">
-              Қол қойылмаған
-            </span>
+    <!-- ТЫНЫС АЛУ -->
+    <section id="breathing" class="section">
+      <div class="hero">
+        <h2>Тыныс алу жаттығулары</h2>
+        <p>Сауда алдында және эмоция көтерілгенде жүйке жүйесін теңестіретін тыныс ритмдері.</p>
+      </div>
+      <div class="card" style="margin-bottom:18px; text-align:center;">
+        <h3 id="breathTitle">4-4-4-4 Шаршы тыныс</h3>
+        <div class="breath-circle" id="breathCircle">Дайын</div>
+        <p class="muted" id="breathStatus">Жаттығуды таңдап, бастау батырмасын бас.</p>
+        <div style="display:flex; justify-content:center; gap:10px; margin-top:10px;">
+          <button class="btn" id="startBreathBtn">Бастау</button>
+          <button class="btn secondary" id="stopBreathBtn">Тоқтату</button>
+        </div>
+      </div>
+      <div id="breathingList" class="grid"></div>
+    </section>
+
+    <!-- ТЕХНИКАЛАР -->
+    <section id="techniques" class="section">
+      <div class="hero">
+        <h2>Трейдер психологиясын жақсарту техникалары</h2>
+        <p>FOMO, кек алу саудасы, тәртіп және жоғалтуды дұрыс қабылдауға арналған практикалық қадамдар.</p>
+      </div>
+      <div id="techniquesList" class="grid"></div>
+    </section>
+
+    <!-- ТӘЛІМГЕР -->
+    <section id="mentor" class="section">
+      <div class="hero">
+        <h2>Тәлімгер бөлімі — Толықтыру және Жаңарту</h2>
+        <p>Жаңа медитация (өз дауысыңмен аудио жүктеу), психология техникасы, тыныс алу жаттығуы және сабақ/тапсырмалар қос.</p>
+      </div>
+
+      <div class="form-grid">
+        <!-- 1. Медитация қосу -->
+        <div class="card">
+          <h3>1. Медитация қосу</h3>
+          <div class="field">
+            <label>Медитация атауы</label>
+            <input id="medTitle" placeholder="Мысалы: Сессия алдындағы суық ақыл" />
           </div>
-
-          <form id="contract-form" onsubmit="saveContract(event)" class="space-y-4 mt-4 text-sm">
-            <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Шәкірттің аты-жөні:</label>
-              <input type="text" id="contract-name" placeholder="Мысалы: Асқар Нұрланұлы" required class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-white focus:border-gold-500 focus:outline-none" />
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Күндік максимум мәміле саны:</label>
-                <input type="number" min="1" max="20" id="contract-max-daily" value="2" required class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-white focus:border-gold-500 focus:outline-none" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Апталық максимум мәміле саны:</label>
-                <input type="number" min="1" max="100" id="contract-max-weekly" value="10" required class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-white focus:border-gold-500 focus:outline-none" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">1 мәміледегі максималды тәуекел ($):</label>
-                <input type="number" min="1" step="0.5" id="contract-risk-trade" value="9" required class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-white focus:border-gold-500 focus:outline-none" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-300 mb-1">Күндік SL тоқтау шегі (неше SL-ден соң тоқтаймын):</label>
-                <input type="number" min="1" max="10" id="contract-daily-sl" value="2" required class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-white focus:border-gold-500 focus:outline-none" />
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Менің 1 жылдық басты мақсатым:</label>
-              <textarea id="contract-goal" rows="2" placeholder="1 жылдан кейін қандай тәртіпті, кәсіби трейдер болғым келеді?" class="w-full px-3.5 py-2 rounded-xl bg-navy-950 border border-white/15 text-white focus:border-gold-500 focus:outline-none"></textarea>
-            </div>
-
-            <div class="bg-navy-950/90 rounded-xl p-4 border border-gold-500/25 space-y-2 text-xs text-slate-200">
-              <div class="font-display font-bold text-gold-400">Мен мына 7 сертті бұлжытпай орындауға міндеттенемін:</div>
-              <ul class="list-disc pl-4 space-y-1 text-slate-300">
-                <li>Энергиям төмен (5-тен төмен), ашулы немесе ұйқым қанбаған сәтте терминалды ашпаймын.</li>
-                <li>Күндік және апталық мәміле лимитінен бірде-бір артық мәміле ашпаймын.</li>
-                <li>Күндік SL шегіне жеткенде нарықтан өш алуға тырыспай, терминалды жабамын.</li>
-                <li>Ешбір мәмілеге Stop Loss және Take Profit есебінсіз кірмеймін.</li>
-                <li>Шығынды бірден қайтарамын деп лотты өсірмеймін.</li>
-              </ul>
-            </div>
-
-            <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-gold-500 to-amber-500 hover:from-gold-400 hover:to-amber-400 text-navy-950 font-display font-extrabold text-sm transition shadow-lg">
-              ✍️ Келісімшартты бекіту және күнделікті бақылауды қосу
-            </button>
-          </form>
+          <div class="field">
+            <label>Фокус / Бағыты</label>
+            <input id="medFocus" placeholder="Мысалы: 1:100 тәртібі және эмоцияны басу" />
+          </div>
+          <div class="field">
+            <label>Ұзақтығы (минут)</label>
+            <input id="medDuration" type="number" value="5" min="1" />
+          </div>
+          <div class="field">
+            <label>Өз дауысыңмен аудио файл жүктеу (MP3, WAV, M4A)</label>
+            <input id="medAudioFile" type="file" accept="audio/*" />
+          </div>
+          <div class="field">
+            <label>Немесе аудио сілтеме (URL, міндетті емес)</label>
+            <input id="medAudioUrl" placeholder="https://...mp3" />
+          </div>
+          <div class="field">
+            <label>Дауыстық жетек мәтіні (аудио болмаса дауыстап оқылады)</label>
+            <textarea id="medScript" placeholder="Терең тыныс ал. Нарықтағы әр қозғалыс тек ақпарат..."></textarea>
+          </div>
+          <button class="btn" id="addMedBtn">+ Толтыру / Медитацияны қосу</button>
         </div>
 
-        <!-- Live Contract Guard Monitor -->
-        <div class="lg:col-span-5 space-y-5">
-          <div class="glass-card rounded-2xl p-6">
-            <h3 class="text-base font-display font-bold text-white mb-3">Автоматты Тәртіп Бақылаушысы</h3>
-            <p class="text-xs text-slate-300 mb-4">Жүйе сенің күндік және апталық мәміле саныңды келісімшартпен автоматты салыстырып отырады.</p>
-
-            <div class="space-y-3">
-              <div class="bg-navy-950/80 p-3.5 rounded-xl border border-white/10">
-                <div class="flex justify-between text-xs mb-1">
-                  <span class="text-slate-400">Бүгінгі мәміле лимиті</span>
-                  <span id="monitor-daily-text" class="font-bold text-white">0 / 2</span>
-                </div>
-                <div class="w-full h-2.5 bg-navy-900 rounded-full overflow-hidden">
-                  <div id="monitor-daily-bar" class="h-full bg-emerald-400 transition-all" style="width: 0%"></div>
-                </div>
-              </div>
-
-              <div class="bg-navy-950/80 p-3.5 rounded-xl border border-white/10">
-                <div class="flex justify-between text-xs mb-1">
-                  <span class="text-slate-400">Соңғы 7 күндік мәміле лимиті</span>
-                  <span id="monitor-weekly-text" class="font-bold text-white">0 / 10</span>
-                </div>
-                <div class="w-full h-2.5 bg-navy-900 rounded-full overflow-hidden">
-                  <div id="monitor-weekly-bar" class="h-full bg-sky-400 transition-all" style="width: 0%"></div>
-                </div>
-              </div>
-
-              <div class="bg-navy-950/80 p-3.5 rounded-xl border border-white/10">
-                <div class="flex justify-between text-xs mb-1">
-                  <span class="text-slate-400">Бүгінгі SL (Стоп) лимиті</span>
-                  <span id="monitor-sl-text" class="font-bold text-white">0 / 2 SL</span>
-                </div>
-                <div class="w-full h-2.5 bg-navy-900 rounded-full overflow-hidden">
-                  <div id="monitor-sl-bar" class="h-full bg-rose-500 transition-all" style="width: 0%"></div>
-                </div>
-              </div>
-            </div>
-
-            <div id="contract-summary-card" class="mt-4 p-4 rounded-xl bg-navy-950 border border-gold-500/30 text-xs text-slate-300 leading-relaxed"></div>
+        <!-- 2. Техника қосу -->
+        <div class="card">
+          <h3>2. Психология техникасын қосу</h3>
+          <div class="field">
+            <label>Техника атауы</label>
+            <input id="techTitle" placeholder="Мысалы: Стоп-лосс қабылдау ережесі" />
           </div>
+          <div class="field">
+            <label>Қай кезде қолданылады?</label>
+            <input id="techWhen" placeholder="Мысалы: Қатарынан 2 стоп алғанда" />
+          </div>
+          <div class="field">
+            <label>Орындау қадамдары</label>
+            <textarea id="techSteps" placeholder="1. Графикті 15 минутқа жап&#10;2. 4-7-8 тыныс жаса&#10;3. Журналға себебін жаз"></textarea>
+          </div>
+          <button class="btn" id="addTechBtn">+ Толтыру / Техниканы қосу</button>
+        </div>
+
+        <!-- 3. Тыныс алу қосу -->
+        <div class="card">
+          <h3>3. Тыныс алу жаттығуын қосу</h3>
+          <div class="field">
+            <label>Жаттығу атауы</label>
+            <input id="brTitle" placeholder="Мысалы: Тез сабырға келу (3-3-6)" />
+          </div>
+          <div class="field">
+            <label>Тыныс алу (сек) / Ұстау (сек) / Шығару (сек)</label>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+              <input id="brIn" type="number" value="3" min="1" placeholder="Алу" />
+              <input id="brHold" type="number" value="3" min="0" placeholder="Ұстау" />
+              <input id="brOut" type="number" value="6" min="1" placeholder="Шығару" />
+            </div>
+          </div>
+          <div class="field">
+            <label>Цикл саны</label>
+            <input id="brCycles" type="number" value="5" min="1" />
+          </div>
+          <button class="btn" id="addBrBtn">+ Толтыру / Тынысты қосу</button>
+        </div>
+
+        <!-- 4. Сабақ + Видео + Тапсырмалар қосу -->
+        <div class="card">
+          <h3>4. Сабақ, Видео және Тапсырмалар қосу</h3>
+          <div class="field">
+            <label>Сабақ тақырыбы</label>
+            <input id="lesTitle" placeholder="Мысалы: Ликвидтілік және 1:100 тәуекел есебі" />
+          </div>
+          <div class="field">
+            <label>Видео сілтеме (YouTube embed/watch немесе MP4)</label>
+            <input id="lesVideo" placeholder="https://www.youtube.com/watch?v=... немесе MP4 сілтеме" />
+          </div>
+          <div class="field">
+            <label>Тапсырмалар (әр тапсырманы жаңа жолға жаз)</label>
+            <textarea id="lesTasks" placeholder="Графиктен 3 негізгі ликвидтілік аймағын белгіле&#10;ТП1–ТП4 жартылай жабу есебін кестеге түсір"></textarea>
+          </div>
+          <button class="btn" id="addLesBtn">+ Толтыру / Сабақты қосу</button>
         </div>
       </div>
     </section>
-
-    <!-- ==================== TAB 3: MEDITATION & BREATHING HUB ==================== -->
-    <section id="tab-meditation" class="tab-panel hidden space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-
-        <!-- Practice 1: 4-4-4-4 Box Breathing -->
-        <div class="glass-card rounded-2xl p-6 flex flex-col items-center text-center justify-between">
-          <div class="w-full">
-            <span class="px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 text-xs font-display font-bold uppercase tracking-wider">VQ Энергия • Жүйке жүйесін салқындату</span>
-            <h2 class="text-xl font-display font-extrabold text-white mt-2">«4-4-4-4» Шаршы Тыныс Алу</h2>
-            <p class="text-xs text-slate-300 mt-1 max-w-md mx-auto">Сауда алдында және стоп алғаннан кейін кортизолды 1 минутта басып, сананы бейтарап нүктеге қайтарады.</p>
-          </div>
-
-          <!-- Animated Breathing Circle -->
-          <div class="my-8 relative flex items-center justify-center w-52 h-52">
-            <div id="box-breath-ring" class="w-36 h-36 rounded-full bg-gradient-to-br from-sky-500/30 to-gold-500/30 border-2 border-gold-400 flex flex-col items-center justify-center transition-all duration-1000 shadow-2xl">
-              <div id="box-breath-phase" class="text-sm font-display font-extrabold text-gold-400 uppercase tracking-wide">Дайынбыз</div>
-              <div id="box-breath-count" class="text-3xl font-display font-extrabold text-white mt-1">4</div>
-              <div id="box-breath-cycle" class="text-[11px] text-slate-300 mt-0.5">Цикл: 0 / 4</div>
-            </div>
-          </div>
-
-          <div class="w-full space-y-3">
-            <div class="flex items-center justify-center gap-3">
-              <button onclick="startBoxBreathing()" id="box-start-btn" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-display font-bold text-xs sm:text-sm transition shadow">
-                ▶ Бастау (4 цикл)
-              </button>
-              <button onclick="stopBoxBreathing()" class="px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-200 font-semibold text-xs sm:text-sm border border-white/10 transition">
-                ⏹ Тоқтату
-              </button>
-            </div>
-            <p class="text-[11px] text-slate-400">4 сек терең тыныс ал → 4 сек демді ұста → 4 сек баяу шығар → 4 сек кідір</p>
-          </div>
-        </div>
-
-        <!-- Practice 2: Sadhguru Miracle Mind Inspired Awareness Meditation -->
-        <div class="glass-card rounded-2xl p-6 flex flex-col items-center text-center justify-between border border-gold-500/40">
-          <div class="w-full">
-            <span class="px-3 py-1 rounded-full bg-gold-500/20 text-gold-400 text-xs font-display font-bold uppercase tracking-wider">Miracle Mind • Терең Сана Медитациясы</span>
-            <h2 class="text-xl font-display font-extrabold text-white mt-2">«Мен дене емеспін, мен тіпті ақыл да емеспін»</h2>
-            <p class="text-xs text-slate-300 mt-1 max-w-md mx-auto">Графиктегі толқу мен эмоциядан ажырап, бақылаушы күйіне өту медитациясы (Web Audio тыныш гонг дыбысымен).</p>
-          </div>
-
-          <!-- Calming Awareness Visual Orb -->
-          <div class="my-6 relative flex items-center justify-center w-52 h-52">
-            <div id="mind-orb-aura" class="absolute inset-4 rounded-full bg-gold-500/15 border border-gold-500/30"></div>
-            <div class="relative w-40 h-40 rounded-full bg-gradient-to-b from-navy-800 to-navy-950 border border-gold-400/60 flex flex-col items-center justify-center p-4 shadow-inner">
-              <div id="mind-timer-display" class="text-2xl font-display font-extrabold text-white font-mono">07:00</div>
-              <div id="mind-mantra-text" class="text-[11px] text-gold-400 font-semibold mt-1.5 leading-snug">
-                «Мен дене емеспін...»
-              </div>
-            </div>
-          </div>
-
-          <div class="w-full space-y-3">
-            <!-- Duration Selector -->
-            <div class="flex items-center justify-center gap-2">
-              <button onclick="setMindDuration(3)" class="mind-dur-btn px-3 py-1 rounded-lg text-xs font-semibold bg-navy-900 border border-white/15 text-slate-300">3 мин</button>
-              <button onclick="setMindDuration(7)" class="mind-dur-btn px-3 py-1 rounded-lg text-xs font-bold bg-gold-500/25 border border-gold-500 text-gold-400">7 мин</button>
-              <button onclick="setMindDuration(12)" class="mind-dur-btn px-3 py-1 rounded-lg text-xs font-semibold bg-navy-900 border border-white/15 text-slate-300">12 мин</button>
-            </div>
-
-            <div class="flex items-center justify-center gap-3">
-              <button onclick="toggleMindMeditation()" id="mind-start-btn" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-display font-bold text-xs sm:text-sm transition shadow">
-                🧘 Медитацияны бастау
-              </button>
-              <button onclick="resetMindMeditation()" class="px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-200 font-semibold text-xs sm:text-sm border border-white/10 transition">
-                ↺ Қайта бастау
-              </button>
-            </div>
-            <p class="text-[11px] text-slate-400">Тыныс алғанда: «Мен дене емеспін» • Тыныс шығарғанда: «Мен тіпті ақыл да емеспін»</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Expandable Meditation & Audio Library -->
-      <div class="glass-card rounded-2xl p-6">
-        <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
-          <div>
-            <h3 class="text-lg font-display font-bold text-white">Тәжірибелер мен Медитациялар Кітапханасы</h3>
-            <p class="text-xs text-slate-300">Тәлімгер жаңа тыныс алу техникалары мен аудио-практикаларды осында толықтыра алады.</p>
-          </div>
-          <button onclick="switchTab('mentor')" class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-gold-400 border border-gold-500/30 text-xs font-bold transition">
-            + Жаңа практика қосу
-          </button>
-        </div>
-        <div id="meditation-library-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 4: EVENING REVIEW & BONUS REWARDS ==================== -->
-    <section id="tab-review" class="tab-panel hidden space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        
-        <!-- Evening Evaluation & Praise Card -->
-        <div class="lg:col-span-6 glass-card rounded-2xl p-6 space-y-4">
-          <span class="px-3 py-1 rounded-full bg-gold-500/20 text-gold-400 text-xs font-display font-bold uppercase tracking-wider">Кешкі Рефлексия & Марапат</span>
-          <h2 class="text-xl font-display font-extrabold text-white">Күндік Қорытынды және Бағалау</h2>
-
-          <!-- Breakdown Boxes -->
-          <div class="grid grid-cols-3 gap-3 text-center">
-            <div class="bg-navy-950/90 p-3 rounded-xl border border-gold-500/30">
-              <div class="text-xs text-slate-400">VQ (60%)</div>
-              <div id="rev-vq-pct" class="text-lg font-display font-extrabold text-gold-400 mt-0.5">0%</div>
-            </div>
-            <div class="bg-navy-950/90 p-3 rounded-xl border border-sky-500/30">
-              <div class="text-xs text-slate-400">EQ (30%)</div>
-              <div id="rev-eq-pct" class="text-lg font-display font-extrabold text-sky-400 mt-0.5">0%</div>
-            </div>
-            <div class="bg-navy-950/90 p-3 rounded-xl border border-emerald-500/30">
-              <div class="text-xs text-slate-400">IQ (10%)</div>
-              <div id="rev-iq-pct" class="text-lg font-display font-extrabold text-emerald-400 mt-0.5">0%</div>
-            </div>
-          </div>
-
-          <!-- Dynamic Praise & Motivation Message -->
-          <div id="praise-box" class="rounded-2xl p-4 bg-gradient-to-br from-navy-800 to-navy-950 border border-gold-500/40">
-            <div id="praise-title" class="text-sm font-display font-extrabold text-gold-400 mb-1">Жарайсың, болашақ кәсіби трейдер!</div>
-            <p id="praise-message" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
-          </div>
-
-          <!-- Evening Journal Reflection -->
-          <div class="space-y-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-300 mb-1">Бүгін не дұрыс жасадым? Неден сабақ алдым?</label>
-              <textarea id="evening-note" rows="3" placeholder="Өзіңе адал жауап жаз..." class="w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-white/15 text-xs sm:text-sm text-white focus:border-gold-500 focus:outline-none"></textarea>
-            </div>
-            <button onclick="completeEveningReview()" class="w-full py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-display font-extrabold text-xs sm:text-sm transition shadow-lg">
-              🌟 Күнді қорытындылау және +50 XP бонус алу
-            </button>
-          </div>
-        </div>
-
-        <!-- Unlockable Bonus Mini-Books & Interactive 100$ -> 1450$ Planner -->
-        <div class="lg:col-span-6 space-y-5">
-          <div class="glass-card rounded-2xl p-6">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-display font-bold uppercase tracking-wider text-gold-400">Бонус Кітапшалар & Құралдар</span>
-              <span id="unlocked-count-badge" class="text-xs font-bold text-emerald-400">Ашылғаны: 1 / 4</span>
-            </div>
-            <h3 class="text-lg font-display font-bold text-white mb-1">Тәртіп үшін Берілетін Сыйлық Материалдар</h3>
-            <p class="text-xs text-slate-300 mb-4">Күнделікті тапсырмаларды орындап, XP жинаған сайын жабық қысқа кітапшалар мен құралдар ашылады.</p>
-
-            <div id="bonus-books-list" class="space-y-3"></div>
-          </div>
-
-          <!-- Interactive 100$ -> 1450$ Risk-Management Calculator -->
-          <div class="glass-card rounded-2xl p-6">
-            <h3 class="text-base font-display font-bold text-white mb-1">4 Апталық Капитал Өсіру Калькуляторы (100$ → 1450$ үлгісі)</h3>
-            <p class="text-xs text-slate-300 mb-3">Бастапқы депозитіңді енгіз — жүйе 4 апталық (аптасына 10 мәміле, R:R 1:4) моделіңді есептеп береді.</p>
-            <div class="flex items-center gap-2 mb-3">
-              <input type="number" id="calc-deposit" value="100" min="10" class="w-32 px-3 py-2 rounded-xl bg-navy-950 border border-white/15 text-sm text-white font-bold focus:border-gold-500 focus:outline-none" />
-              <button onclick="renderGrowthTable()" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-display font-bold text-xs transition">
-                Есептеу
-              </button>
-            </div>
-            <div class="overflow-x-auto">
-              <table class="w-full text-left text-xs border-collapse">
-                <thead>
-                  <tr class="border-b border-white/15 text-gold-400">
-                    <th class="py-2 pr-2">Апта</th>
-                    <th class="py-2 px-2">Баланс</th>
-                    <th class="py-2 px-2">Тәуекел (9%)</th>
-                    <th class="py-2 px-2">6 SL / 4 TP</th>
-                    <th class="py-2 pl-2 text-right">Апта соңы</th>
-                  </tr>
-                </thead>
-                <tbody id="growth-calc-tbody" class="divide-y divide-white/10 text-slate-200"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== TAB 5: MENTOR / DYNAMIC CONTENT STUDIO ==================== -->
-    <section id="tab-mentor" class="tab-panel hidden space-y-6">
-      <div class="glass-card rounded-2xl p-6">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-white/10">
-          <div>
-            <span class="text-xs font-display font-bold uppercase tracking-wider text-gold-400">Жарық Толқын • Контент Басқару Орталығы</span>
-            <h2 class="text-xl font-display font-extrabold text-white mt-0.5">Қосымшаны Үнемі Жаңарту және Толықтыру</h2>
-            <p class="text-xs text-slate-300 mt-1">Мұнда жаңа күнделікті микро-қадамдар, «Күн үндеуі» карточкалары, медитациялар немесе бонус кітапшалар қосып, шәкірттерге JSON файл ретінде бөлісе аласыз.</p>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="exportAppContent()" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-display font-bold text-xs transition shadow">
-              ⬇ Жаңартуды экспорттау (JSON)
-            </button>
-            <label class="px-4 py-2 rounded-xl bg-navy-800 hover:bg-navy-700 text-white border border-white/15 font-semibold text-xs cursor-pointer transition">
-              ⬆ JSON импорттау
-              <input type="file" accept=".json" onchange="importAppContent(event)" class="hidden" />
-            </label>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
-          <!-- Add Micro-Step -->
-          <form onsubmit="mentorAddTask(event)" class="bg-navy-950/80 p-4 rounded-2xl border border-white/10 space-y-3">
-            <h3 class="text-sm font-display font-bold text-gold-400">1. Жаңа Күнделікті Қадам Қосу</h3>
-            <select id="mentor-task-cat" class="w-full px-3 py-2 rounded-xl bg-navy-900 border border-white/15 text-xs text-white">
-              <option value="vq_drain">VQ 60% — Сарқымау үшін</option>
-              <option value="vq_save">VQ 60% — Сақтау үшін</option>
-              <option value="vq_grow">VQ 60% — Көбейту үшін</option>
-              <option value="eq_do">EQ 30% — Жасайтын әрекет</option>
-              <option value="eq_avoid">EQ 30% — Тыйылатын әрекет</option>
-              <option value="iq_strat">IQ 10% — Стратегия қадамы</option>
-            </select>
-            <input type="text" id="mentor-task-text" placeholder="Қадам мәтінін жазыңыз..." required class="w-full px-3 py-2 rounded-xl bg-navy-900 border border-white/15 text-xs text-white" />
-            <button type="submit" class="w-full py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-bold text-xs transition">+ Тізімге қосу</button>
-          </form>
-
-          <!-- Add Meditation / Breathing Practice -->
-          <form onsubmit="mentorAddMeditation(event)" class="bg-navy-950/80 p-4 rounded-2xl border border-white/10 space-y-3">
-            <h3 class="text-sm font-display font-bold text-sky-400">2. Жаңа Медитация / Тыныс Алу Қосу</h3>
-            <input type="text" id="mentor-med-title" placeholder="Атауы (мысалы: Таңғы зейін баптау)" required class="w-full px-3 py-2 rounded-xl bg-navy-900 border border-white/15 text-xs text-white" />
-            <input type="text" id="mentor-med-dur" placeholder="Ұзақтығы (мысалы: 5 минут)" required class="w-full px-3 py-2 rounded-xl bg-navy-900 border border-white/15 text-xs text-white" />
-            <textarea id="mentor-med-desc" rows="2" placeholder="Қысқаша нұсқаулық немесе сілтеме..." required class="w-full px-3 py-2 rounded-xl bg-navy-900 border border-white/15 text-xs text-white"></textarea>
-            <button type="submit" class="w-full py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-navy-950 font-bold text-xs transition">+ Кітапханаға қосу</button>
-          </form>
-
-          <!-- Add Bonus Mini-Book -->
-          <form onsubmit="mentorAddBonusBook(event)" class="bg-navy-950/80 p-4 rounded-2xl border border-white/10 space-y-3">
-            <h3 class="text-sm font-display font-bold text-amber-400">3. Жаңа Бонус Кітапша Қосу</h3>
-            <input type="text" id="mentor-book-title" placeholder="Кітапша атауы..." required class="w-full px-3 py-2 rounded-xl bg-navy-900 border border-white/15 text-xs text-white" />
-            <input type="number" id="mentor-book-xp" placeholder="Ашылу шегі (XP, мысалы: 100)" min="0" value="100" required class="w-full px-3 py-2 rounded-xl bg-navy-900 border border-white/15 text-xs text-white" />
-            <textarea id="mentor-book-content" rows="2" placeholder="Қысқаша түйіні немесе оқу мәтіні..." required class="w-full px-3 py-2 rounded-xl bg-navy-900 border border-white/15 text-xs text-white"></textarea>
-            <button type="submit" class="w-full py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold text-xs transition">+ Бонус ретінде қосу</button>
-          </form>
-        </div>
-      </div>
-    </section>
-
   </main>
 
-  <!-- Modal: Add Custom Osho Zen / Daily Quote -->
-  <div id="quote-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass-card rounded-2xl max-w-md w-full p-6 space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-display font-bold text-white">Жаңа «Күн Үндеуі» Карточкасын Қосу</h3>
-        <button onclick="closeCustomQuoteModal()" class="text-slate-400 hover:text-white text-lg">✕</button>
-      </div>
-      <form onsubmit="saveCustomQuote(event)" class="space-y-3">
-        <input type="text" id="new-quote-cat" placeholder="Санаты (мысалы: ТӘРТІП ПЕН ТӨЗІМ)" required class="w-full px-3 py-2 rounded-xl bg-navy-950 border border-white/15 text-xs text-white" />
-        <input type="text" id="new-quote-title" placeholder="Тақырыбы..." required class="w-full px-3 py-2 rounded-xl bg-navy-950 border border-white/15 text-xs text-white" />
-        <textarea id="new-quote-text" rows="3" placeholder="Шабыттандыратын немесе ойландыратын үндеу мәтіні..." required class="w-full px-3 py-2 rounded-xl bg-navy-950 border border-white/15 text-xs text-white"></textarea>
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-display font-bold text-xs">Сақтау және көрсету</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Modal: Read Bonus Mini-Book -->
-  <div id="book-reader-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass-card rounded-2xl max-w-lg w-full p-6 space-y-4 max-h-[85vh] overflow-y-auto">
-      <div class="flex items-center justify-between border-b border-white/10 pb-3">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-gold-400">Miracle Trading Academy • Бонус Кітапша</span>
-          <h3 id="reader-book-title" class="text-lg font-display font-extrabold text-white mt-0.5"></h3>
-        </div>
-        <button onclick="closeBookReader()" class="text-slate-400 hover:text-white text-lg">✕</button>
-      </div>
-      <div id="reader-book-body" class="text-sm text-slate-200 leading-relaxed whitespace-pre-line"></div>
-      <div class="pt-3 border-t border-white/10 text-right">
-        <button onclick="closeBookReader()" class="px-4 py-2 rounded-xl bg-gold-500 text-navy-950 font-bold text-xs">Жабу</button>
-      </div>
-    </div>
-  </div>
-
   <script>
-    // ==================== DEFAULT DATA & STATE ====================
-    const STORAGE_KEY = 'miracle_trading_trader_code_v1';
+    const STORAGE_KEY = "miracle_trading_hub_v1";
 
-    const DEFAULT_DATA = {
-      xp: 30,
-      streak: 1,
-      activeCardIndex: 0,
-      contract: {
-        signed: false,
-        name: '',
-        maxDaily: 2,
-        maxWeekly: 10,
-        riskPerTrade: 9,
-        dailySlLimit: 2,
-        goal: ''
-      },
-      zenCards: [
+    const defaultData = {
+      lessons: [
         {
-          category: 'ІШКІ ТЫНЫШТЫҚ • OSHO ZEN',
-          title: 'Нарық — сенің жауың емес, айнаң',
-          text: '«Мұхитпен күрескен адам тұншығады, ал толқынды сезініп, желкенін дұрыс құрған адам жағаға жетеді. Бүгін бағаны жеңуге емес, өз күйіңді бақылауға назар аудар.»'
+          id: "l1",
+          title: "1-сабақ: Нарық құрылымы және Тәртіп негізі",
+          video: "",
+          tasks: [
+            "XAUUSD немесе US100 графигінде соңғы импульс пен кері серпілісті белгіле.",
+            "Саудаға кірер алдында тәуекел мен стоп-лосс орнын нақтыла."
+          ],
+          done: [false, false]
         },
         {
-          category: 'ТӘРТІП ПЕН ТӨЗІМ',
-          title: 'Тәртіпке бағынған құл болмайды',
-          text: '«Өзіңе-өзің жұмыс істеу — ең үлкен жауапкершілік. Сырттан бақылаушы күтпе: бүгін өз ережеңе адал болсаң, ертең нәтиже саған бағынады.»'
-        },
-        {
-          category: 'ЫҚТИМАЛДЫҚ САНАСЫ • МАРК ДУГЛАС',
-          title: 'Бір мәміле ештеңені шешпейді',
-          text: '«Нәтиже 1 мәмілемен емес, 20–40 мәмілелік сериямен өлшенеді. Бүгінгі стоп — жүйенің қателігі емес, ықтималдықтың табиғи бөлігі.»'
-        },
-        {
-          category: 'НӨЛДІК НҮКТЕ • VQ 60%',
-          title: 'Пайдада тасыма, шығында күйзелме',
-          text: '«Нағыз шебердің белгісі — тейк тигенде эйфорияға берілмеу, стоп тигенде сабырды жоғалтпау. Қалыпты күйіңді сақта.»'
-        },
-        {
-          category: 'БАҚЫЛАУШЫ КҮЙІ • MIRACLE MIND',
-          title: 'Сен графиктің ішіндегі эмоция емессің',
-          text: '«Мен дене емеспін, мен тіпті ақыл да емеспін. Ойлар мен қорқыныштар бұлт сияқты өтеді — сен ашық аспан болып қала бер.»'
+          id: "l2",
+          title: "2-сабақ: 1:100 Тәуекел-Пайда және ТП1–ТП4 жүйесі",
+          video: "",
+          tasks: [
+            "Кестеде 1:20, 1:30 және 1:100 мүмкіндіктерін салыстыр.",
+            "Пайда аймағында жартылай жабу және стопты шығынсыздыққа жылжыту жоспарын жаз."
+          ],
+          done: [false, false]
         }
       ],
-      tasks: {
-        vq_drain: [
-          { id: 't1', text: 'Таңғы 1 сағат әлеуметтік желі мен негатив жаңалықтарға кірмеу' },
-          { id: 't2', text: 'Өсек пен бос дау-дамайдан саналы түрде бас тарту' },
-          { id: 't3', text: 'Өзім өзгерте алмайтын сыртқы жайттарға энергия жақпау' }
-        ],
-        vq_save: [
-          { id: 't4', text: 'Сауда алдында 4-4-4-4 шаршы тыныс алу техникасын жасау' },
-          { id: 't5', text: 'Табыста да, стопта да нөлдік бейтарап күйді сақтау' }
-        ],
-        vq_grow: [
-          { id: 't6', text: 'Кемінде 30–40 минут таза ауада жаяу жүру / дене жаттығуы' },
-          { id: 't7', text: 'Таза су ішу және 7–8 сағат сапалы ұйқы режимін ұстану' }
-        ],
-        eq_do: [
-          { id: 't8', text: 'Қатаң келісімшарттағы күндік мәміле лимитін қатаң сақтау' },
-          { id: 't9', text: 'Әр мәмілеге Stop Loss пен Take Profit-ті алдын ала қою' }
-        ],
-        eq_avoid: [
-          { id: 't10', text: 'Стоп алғаннан кейін нарықтан өш алу (реванш) үшін кірмеу' },
-          { id: 't11', text: 'Шығынды тез қайтарамын деп лот көлемін өсірмеу' }
-        ],
-        iq_strat: [
-          { id: 't12', text: 'Тек өзім таңдаған сессия мен активте деңгейлерді белгілеу' },
-          { id: 't13', text: 'Кемінде 1:3 немесе 1:4 Risk/Reward қатынасын тексеру' }
-        ]
-      },
       meditations: [
         {
-          id: 'm1',
-          title: '«4-4-4-4» Шаршы Тыныс Алу',
-          duration: '2 минут',
-          desc: 'Сауда алдында және стоп алғаннан кейін күйзелісті басатын базалық техника.'
+          id: "m1",
+          title: "Нарық алдындағы тыныштық",
+          focus: "Суық ақыл және шоғырлану",
+          duration: 5,
+          audioUrl: "",
+          script: "Көзіңді жайлап жұм. Иығыңды түсір. Нарық қазір де бар, ертең де болады. Сен тек сапалы сетапты күтетін сабырлы бақылаушысың."
         },
         {
-          id: 'm2',
-          title: '«Мен дене емеспін, мен тіпті ақыл да емеспін»',
-          duration: '7 минут',
-          desc: 'Sadhguru Miracle Mind әдісіне негізделген терең сана және ішкі тыныштық медитациясы.'
+          id: "m2",
+          title: "Тәуекел мен эмоцияны теңестіру",
+          focus: "FOMO және асығыстықты басу",
+          duration: 6,
+          audioUrl: "",
+          script: "Әрбір позиция — ықтималдық қана. Бір сауданың нәтижесі сенің құндылығыңды анықтамайды. Тыныс ал және жоспарға сен."
         },
         {
-          id: 'm3',
-          title: 'Кешкі «Жүк түсіру» рәсімі',
-          duration: '5 минут',
-          desc: 'Ұйықтар алдында күндізгі барлық уайым мен графикті қағазға түсіріп, сананы босату.'
+          id: "m3",
+          title: "Саудадан кейінгі қалпына келу",
+          focus: "Пайда немесе стоптан кейін таза күйге өту",
+          duration: 5,
+          audioUrl: "",
+          script: "Бүгінгі сессия аяқталды. Натижені сабырмен қабылда, сабағын ал және өміріңнің басқа бөлігіне тыныш көңілмен орал."
         }
       ],
-      bonusBooks: [
-        {
-          id: 'b1',
-          title: '1-кітапша: Марк Дугластың 5 Фундаменталды Ақиқаты',
-          minXp: 0,
-          content: '1. Нарықта кез келген нәрсе болуы мүмкін.\n2. Ақша табу үшін келесі секундта не болатынын білу міндетті емес.\n3. Кез келген сетаптар жиынтығында ұтыс пен ұтылыс кездейсоқ бөлінеді.\n4. Артықшылық (Edge) — бір оқиғаның екіншісінен сәл жоғары ықтималдығы ғана.\n5. Нарықтағы әрбір сәт бірегей және қайталанбайды.'
-        },
-        {
-          id: 'b2',
-          title: '2-кітапша: Тәртіп пен Төзім — Ішкі Бастықты Ояту',
-          minXp: 80,
-          content: 'Бауыржан Момышұлы айтқандай: «Тәртіпке бағынған құл болмайды, тәртіпсіз ел болмайды».\n\nЖалдамалы жұмыста сені бастық бақылайды, ал трейдингте бастық та, орындаушы да өзіңсің. Сондықтан күн сайынғы 10% кіші қадамдар сенің ішкі тірегіңді қалыптастырады. Бір күндік үлкен серпілістен гөрі, күн сайынғы тұрақты тәртіп капиталды өсіреді.'
-        },
-        {
-          id: 'b3',
-          title: '3-кітапша: Энергияны Соратын 5 Қара Тесіктен Қорғану',
-          minXp: 150,
-          content: 'Табыстың 60%-ы — сенің таза энергияң (VQ). Егер таңертеңнен бастап қуатыңды өсекке, бос жаңалықтарға, біреудің пікіріне немесе өткен стопты уайымдауға жұмсасаң, график алдында зейінің шашырайды.\n\nАлтын ереже: Назарың қайда болса — энергияң сонда. Энергияң қайда болса — нәтижең сонда.'
-        },
-        {
-          id: 'b4',
-          title: '4-кітапша: 100$ → 1450$ Капитал Өсіру Логикасы',
-          minXp: 250,
-          content: 'Бұл модельде 40 мәміленің 24-і Stop Loss (-1R), ал 16-сы Take Profit (+4R) болған күннің өзінде есеп плюспен жабылады: -24R + 64R = +40R.\n\nҚұпиясы: шығынды қатаң шектеп, пайдалы мәмілені жоспарлы межеге дейін ұстау және апта сайын баланстың өсуіне қарай лотты саналы түрде бейімдеу.'
-        }
+      breathing: [
+        { id: "b1", title: "4-4-4-4 Шаршы тыныс", inhale: 4, hold: 4, exhale: 4, cycles: 5 },
+        { id: "b2", title: "4-7-8 Терең тынышталу", inhale: 4, hold: 7, exhale: 8, cycles: 4 },
+        { id: "b3", title: "4-6 Тепе-теңдік тынысы", inhale: 4, hold: 0, exhale: 6, cycles: 6 }
       ],
-      dailyLogs: {}
+      techniques: [
+        {
+          id: "t1",
+          title: "FOMO және кек алу саудасын тоқтату",
+          when: "Баға қашып кеткенде немесе стоптан кейін бірден қайта кіргің келгенде",
+          steps: "1. Компьютер/телефоннан бір қадам артқа шегін.\n2. 10 минутқа экранға қарама.\n3. Өзіңнен сұра: «Бұл менің жоспарымда бар ма, әлде эмоция ма?»"
+        },
+        {
+          id: "t2",
+          title: "Жоғалтуды суық қабылдау және қайта жүктелу",
+          when: "Стоп-лосс жабылғанда",
+          steps: "1. Стоп — жүйенің қорғанысы екенін еске ал.\n2. Терең 5 рет тыныс шығар.\n3. Келесі сессияға таза баспен өт."
+        }
+      ]
     };
-
-    let appState = loadState();
-    let currentDate = new Date().toISOString().split('T')[0];
-    let journalFilter = 'all';
-
-    function seedSampleTradeIfEmpty(stateObj) {
-      const hasAnyTrades = Object.values(stateObj.dailyLogs || {}).some(l => Array.isArray(l.trades) && l.trades.length > 0);
-      if (!hasAnyTrades && !stateObj.sampleSeeded) {
-        const todayStr = new Date().toISOString().split('T')[0];
-        if (!stateObj.dailyLogs[todayStr]) {
-          stateObj.dailyLogs[todayStr] = {
-            mood: 8,
-            sleepOk: true,
-            completedTasks: [],
-            trades: [],
-            eveningNote: '',
-            reviewed: false
-          };
-        }
-        stateObj.dailyLogs[todayStr].trades.push({
-          id: 100001,
-          date: todayStr,
-          time: '14:30',
-          pair: 'XAUUSD',
-          dir: 'Buy',
-          lot: '0.03',
-          risk: 9,
-          result: 'TP',
-          pnl: 36,
-          stateScore: 9,
-          disciplined: true,
-          note: '[Үлгі мәміле] 4-4-4-4 тынысынан кейін жоспарлы деңгейден кірдім, R:R 1:4 толық орындалды.',
-          isSample: true
-        });
-        stateObj.sampleSeeded = true;
-      }
-      return stateObj;
-    }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return seedSampleTradeIfEmpty(JSON.parse(JSON.stringify(DEFAULT_DATA)));
-        const parsed = JSON.parse(raw);
-        const merged = {
-          ...JSON.parse(JSON.stringify(DEFAULT_DATA)),
-          ...parsed,
-          contract: { ...DEFAULT_DATA.contract, ...(parsed.contract || {}) },
-          tasks: { ...DEFAULT_DATA.tasks, ...(parsed.tasks || {}) },
-          dailyLogs: parsed.dailyLogs || {}
-        };
-        return seedSampleTradeIfEmpty(merged);
-      } catch (e) {
-        return seedSampleTradeIfEmpty(JSON.parse(JSON.stringify(DEFAULT_DATA)));
+        if (!raw) return structuredClone(defaultData);
+        return { ...structuredClone(defaultData), ...JSON.parse(raw) };
+      } catch {
+        return structuredClone(defaultData);
       }
     }
 
+    let state = loadState();
     function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (e) {
-        showToast('Сақтау кезінде қате шықты', 'error');
-      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    function getDayLog(dateStr = currentDate) {
-      if (!appState.dailyLogs[dateStr]) {
-        appState.dailyLogs[dateStr] = {
-          mood: 7,
-          sleepOk: true,
-          completedTasks: [],
-          trades: [],
-          eveningNote: '',
-          reviewed: false
-        };
-      }
-      return appState.dailyLogs[dateStr];
-    }
-
-    // ==================== TOAST NOTIFICATIONS ====================
-    function showToast(msg, type = 'gold') {
-      const container = document.getElementById('toast-container');
-      const el = document.createElement('div');
-      const borderClass = type === 'error' ? 'border-rose-500 bg-rose-950/95 text-rose-100' : 'border-gold-500 bg-navy-900/95 text-white';
-      el.className = `pointer-events-auto rounded-xl border ${borderClass} px-4 py-3 text-xs font-semibold shadow-2xl transition-all duration-300`;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
       el.textContent = msg;
-      container.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = '0';
-        setTimeout(() => el.remove(), 300);
-      }, 3200);
+      el.style.display = "block";
+      setTimeout(() => { el.style.display = "none"; }, 3000);
     }
 
-    // ==================== TAB SWITCHING ====================
-    function switchTab(tabId) {
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-      const target = document.getElementById('tab-' + tabId);
-      if (target) target.classList.remove('hidden');
-
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        if (btn.dataset.tab === tabId) {
-          btn.className = 'nav-btn active-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-gold-500 text-navy-950 shadow';
-        } else {
-          btn.className = 'nav-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 text-slate-300 hover:bg-navy-800';
-        }
+    // Навигация
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
       });
-      renderAll();
-    }
-
-    document.querySelectorAll('.nav-btn').forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
-    // ==================== MOOD & SLEEP SCALE ====================
-    function renderMoodScale() {
-      const log = getDayLog();
-      const grid = document.getElementById('mood-scale-grid');
-      grid.innerHTML = '';
-
-      for (let i = 1; i <= 10; i++) {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        const isSelected = log.mood === i;
-        let colorClass = 'bg-navy-950 text-slate-300 border-white/10 hover:border-gold-400';
-        if (isSelected) {
-          if (i <= 4) colorClass = 'bg-rose-600 text-white border-rose-400 scale-105 shadow';
-          else if (i <= 7) colorClass = 'bg-amber-500 text-navy-950 border-amber-300 scale-105 shadow';
-          else colorClass = 'bg-emerald-500 text-navy-950 border-emerald-300 scale-105 shadow';
-        }
-        btn.className = `py-2 rounded-xl border text-xs font-display font-bold transition ${colorClass}`;
-        btn.textContent = i;
-        btn.onclick = () => {
-          log.mood = i;
-          saveState();
-          renderAll();
-        };
-        grid.appendChild(btn);
-      }
-
-      document.getElementById('mood-badge').textContent = `${log.mood} / 10`;
-
-      const adviceBox = document.getElementById('mood-advice-box');
-      if (log.mood <= 4) {
-        adviceBox.innerHTML = `<span class="text-rose-400 font-bold">⚠️ Ескерту:</span> Энергияң төмен (${log.mood}/10). Келісімшарт бойынша бүгін сауда терминалын ашпай, тыныс алу мен демалысқа көңіл бөл!`;
-      } else if (log.mood <= 7) {
-        adviceBox.innerHTML = `<span class="text-gold-400 font-bold">⚖️ Қалыпты күй:</span> Сабырлы, бейтарап деңгей. Сауда алдында 4-4-4-4 тынысын жасап, тек A+ сетаптарды күт.`;
-      } else {
-        adviceBox.innerHTML = `<span class="text-emerald-400 font-bold">🔥 Жоғары қуат:</span> Энергияң тамаша! Эйфорияға берілмей, нөлдік бейтарап нүктені ұстанып, тәртіппен әрекет ет.`;
-      }
-
-      const yesBtn = document.getElementById('sleep-yes');
-      const noBtn = document.getElementById('sleep-no');
-      if (log.sleepOk) {
-        yesBtn.className = 'px-3 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400 text-emerald-300 font-semibold';
-        noBtn.className = 'px-3 py-1 rounded-lg border border-white/15 text-slate-400 font-semibold';
-      } else {
-        noBtn.className = 'px-3 py-1 rounded-lg bg-rose-500/20 border border-rose-400 text-rose-300 font-semibold';
-        yesBtn.className = 'px-3 py-1 rounded-lg border border-white/15 text-slate-400 font-semibold';
-      }
+    function toEmbedUrl(url) {
+      if (!url) return "";
+      const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]+)/);
+      if (ytMatch) return `https://www.youtube.com/embed/${ytMatch[1]}`;
+      return url;
     }
 
-    function setSleepStatus(val) {
-      const log = getDayLog();
-      log.sleepOk = val;
-      saveState();
-      renderAll();
-    }
+    function renderLessons() {
+      const box = document.getElementById("lessonsList");
+      box.innerHTML = state.lessons.map((l, idx) => {
+        const embed = toEmbedUrl(l.video);
+        const videoHtml = embed
+          ? (embed.includes("youtube.com/embed") || embed.includes("vimeo.com")
+              ? `<iframe class="video-frame" src="${embed}" allowfullscreen></iframe>`
+              : `<video class="video-frame" controls src="${embed}"></video>`)
+          : `<div class="muted" style="padding:10px; background:var(--card-2); border-radius:8px;">Видео сілтемесі әлі қосылмаған</div>`;
 
-    // ==================== OSHO ZEN DAILY CARD ====================
-    function renderZenCard() {
-      const cards = appState.zenCards;
-      const idx = appState.activeCardIndex % cards.length;
-      const card = cards[idx];
-      document.getElementById('zen-card-category').textContent = card.category;
-      document.getElementById('zen-card-number').textContent = `#${String(idx + 1).padStart(2, '0')} / ${cards.length}`;
-      document.getElementById('zen-card-title').textContent = card.title;
-      document.getElementById('zen-card-text').textContent = card.text;
-    }
+        const tasksHtml = l.tasks.map((t, tIdx) => `
+          <label class="task-item">
+            <input type="checkbox" ${l.done && l.done[tIdx] ? "checked" : ""} onchange="toggleTask(${idx}, ${tIdx})" />
+            <span>${t}</span>
+          </label>
+        `).join("");
 
-    function drawNewDailyCard() {
-      if (appState.zenCards.length > 1) {
-        let next = Math.floor(Math.random() * appState.zenCards.length);
-        if (next === appState.activeCardIndex) {
-          next = (next + 1) % appState.zenCards.length;
-        }
-        appState.activeCardIndex = next;
-        saveState();
-        renderZenCard();
-        showToast('✨ Бүгінгі жаңа үндеу ашылды');
-      }
-    }
-
-    function openCustomQuoteModal() {
-      document.getElementById('quote-modal').classList.remove('hidden');
-    }
-    function closeCustomQuoteModal() {
-      document.getElementById('quote-modal').classList.add('hidden');
-    }
-    function saveCustomQuote(e) {
-      e.preventDefault();
-      const cat = document.getElementById('new-quote-cat').value.trim();
-      const title = document.getElementById('new-quote-title').value.trim();
-      const text = document.getElementById('new-quote-text').value.trim();
-      appState.zenCards.push({ category: cat.toUpperCase(), title, text: `«${text}»` });
-      appState.activeCardIndex = appState.zenCards.length - 1;
-      saveState();
-      renderZenCard();
-      closeCustomQuoteModal();
-      e.target.reset();
-      showToast('✅ Жаңа күн үндеуі қосылды!');
-    }
-
-    // ==================== 60-30-10 TASKS & PROGRESS ====================
-    function renderTasks() {
-      const log = getDayLog();
-      const categories = ['vq_drain', 'vq_save', 'vq_grow', 'eq_do', 'eq_avoid', 'iq_strat'];
-
-      categories.forEach(cat => {
-        const container = document.getElementById('list-' + cat);
-        if (!container) return;
-        container.innerHTML = '';
-
-        (appState.tasks[cat] || []).forEach(task => {
-          const checked = log.completedTasks.includes(task.id);
-          const row = document.createElement('label');
-          row.className = `flex items-start gap-2.5 p-2 rounded-lg cursor-pointer transition border ${
-            checked ? 'bg-gold-500/10 border-gold-500/30 text-slate-200' : 'bg-navy-900/60 border-transparent hover:border-white/10 text-slate-300'
-          }`;
-          row.innerHTML = `
-            <input type="checkbox" ${checked ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded accent-gold-500 shrink-0" />
-            <span class="text-xs leading-snug ${checked ? 'line-through text-slate-400' : ''}">${task.text}</span>
-          `;
-          row.querySelector('input').addEventListener('change', (ev) => {
-            if (ev.target.checked) {
-              if (!log.completedTasks.includes(task.id)) {
-                log.completedTasks.push(task.id);
-                appState.xp += 5;
-              }
-            } else {
-              log.completedTasks = log.completedTasks.filter(id => id !== task.id);
-              appState.xp = Math.max(0, appState.xp - 5);
-            }
-            saveState();
-            renderAll();
-          });
-          container.appendChild(row);
-        });
-      });
-    }
-
-    function quickAddTask(catKey) {
-      switchTab('mentor');
-      document.getElementById('mentor-task-cat').value = catKey;
-      document.getElementById('mentor-task-text').focus();
-    }
-
-    function calculateScores() {
-      const log = getDayLog();
-      const vqTasks = [...appState.tasks.vq_drain, ...appState.tasks.vq_save, ...appState.tasks.vq_grow];
-      const eqTasks = [...appState.tasks.eq_do, ...appState.tasks.eq_avoid];
-      const iqTasks = [...appState.tasks.iq_strat];
-
-      const vqDone = vqTasks.filter(t => log.completedTasks.includes(t.id)).length;
-      const eqDone = eqTasks.filter(t => log.completedTasks.includes(t.id)).length;
-      const iqDone = iqTasks.filter(t => log.completedTasks.includes(t.id)).length;
-
-      const vqRatio = vqTasks.length ? vqDone / vqTasks.length : 0;
-      const eqRatio = eqTasks.length ? eqDone / eqTasks.length : 0;
-      const iqRatio = iqTasks.length ? iqDone / iqTasks.length : 0;
-
-      const vqWeighted = Math.round(vqRatio * 60);
-      const eqWeighted = Math.round(eqRatio * 30);
-      const iqWeighted = Math.round(iqRatio * 10);
-      const total = vqWeighted + eqWeighted + iqWeighted;
-
-      return {
-        vqRatioPct: Math.round(vqRatio * 100),
-        eqRatioPct: Math.round(eqRatio * 100),
-        iqRatioPct: Math.round(iqRatio * 100),
-        vqWeighted,
-        eqWeighted,
-        iqWeighted,
-        total
-      };
-    }
-
-    function renderScores() {
-      const s = calculateScores();
-      document.getElementById('total-score-text').textContent = `${s.total}%`;
-      document.getElementById('bar-vq').style.width = `${s.vqWeighted}%`;
-      document.getElementById('bar-eq').style.width = `${s.eqWeighted}%`;
-      document.getElementById('bar-iq').style.width = `${s.iqWeighted}%`;
-
-      document.getElementById('stat-vq').textContent = `${s.vqWeighted} / 60%`;
-      document.getElementById('stat-eq').textContent = `${s.eqWeighted} / 30%`;
-      document.getElementById('stat-iq').textContent = `${s.iqWeighted} / 10%`;
-
-      document.getElementById('vq-sub-pct').textContent = `${s.vqRatioPct}% орындалды`;
-      document.getElementById('eq-sub-pct').textContent = `${s.eqRatioPct}% орындалды`;
-      document.getElementById('iq-sub-pct').textContent = `${s.iqRatioPct}% орындалды`;
-
-      // Review panel sync
-      document.getElementById('rev-vq-pct').textContent = `${s.vqWeighted}% / 60%`;
-      document.getElementById('rev-eq-pct').textContent = `${s.eqWeighted}% / 30%`;
-      document.getElementById('rev-iq-pct').textContent = `${s.iqWeighted}% / 10%`;
-
-      const praiseTitle = document.getElementById('praise-title');
-      const praiseMsg = document.getElementById('praise-message');
-      if (s.total >= 80) {
-        praiseTitle.textContent = `🏆 Керемет нәтиже (${s.total}%)! Нағыз кәсіби тәртіп!`;
-        praiseMsg.textContent = 'Сен бүгін энергияңды (60%) сақтап, тәртібіңе (30%) адал болдың және стратегияңды (10%) дәл орындадың. Осындай кіші қадамдар сені нарықтағы ең мықты 10% трейдер қатарына қосады!';
-      } else if (s.total >= 50) {
-        praiseTitle.textContent = `✨ Жақсы қарқын (${s.total}%)! Жүйе қалыптасуда`;
-        praiseMsg.textContent = 'Күннің жартысынан көбі тәртіппен өтті. Кешкісін қалған 1-2 микро-қадамды аяқтап, ертеңгі энергия қорын толықтырып қой.';
-      } else {
-        praiseTitle.textContent = `🌱 Бастама жасалды (${s.total}%) — Кіші қадамнан баста`;
-        praiseMsg.textContent = 'Өзіңді кінәлама — нарыққа бейтарап қара. Алдымен VQ (60%) энергия бөліміндегі ең жеңіл 2 әрекетті орындап, ішкі күйіңді ретте.';
-      }
-    }
-
-    // ==================== CONTRACT & LIVE TRADE GUARD ====================
-    function getWeeklyTradeCount() {
-      const now = new Date(currentDate);
-      let count = 0;
-      Object.entries(appState.dailyLogs).forEach(([dStr, log]) => {
-        const d = new Date(dStr);
-        const diffDays = Math.floor((now - d) / (1000 * 60 * 60 * 24));
-        if (diffDays >= 0 && diffDays < 7 && Array.isArray(log.trades)) {
-          count += log.trades.length;
-        }
-      });
-      return count;
-    }
-
-    function saveContract(e) {
-      e.preventDefault();
-      appState.contract = {
-        signed: true,
-        name: document.getElementById('contract-name').value.trim(),
-        maxDaily: parseInt(document.getElementById('contract-max-daily').value, 10) || 2,
-        maxWeekly: parseInt(document.getElementById('contract-max-weekly').value, 10) || 10,
-        riskPerTrade: parseFloat(document.getElementById('contract-risk-trade').value) || 9,
-        dailySlLimit: parseInt(document.getElementById('contract-daily-sl').value, 10) || 2,
-        goal: document.getElementById('contract-goal').value.trim()
-      };
-      appState.xp += 25;
-      saveState();
-      renderAll();
-      showToast('✍️ Қатаң келісімшарт бекітілді! +25 XP');
-    }
-
-    function renderContractAndAlerts() {
-      const c = appState.contract;
-      const log = getDayLog();
-      const dailyTrades = log.trades.length;
-      const dailySlCount = log.trades.filter(t => t.result === 'SL').length;
-      const weeklyTrades = getWeeklyTradeCount();
-
-      // Populate form fields
-      document.getElementById('contract-name').value = c.name || '';
-      document.getElementById('contract-max-daily').value = c.maxDaily;
-      document.getElementById('contract-max-weekly').value = c.maxWeekly;
-      document.getElementById('contract-risk-trade').value = c.riskPerTrade;
-      document.getElementById('contract-daily-sl').value = c.dailySlLimit;
-      document.getElementById('contract-goal').value = c.goal || '';
-
-      const badge = document.getElementById('contract-signed-badge');
-      if (c.signed) {
-        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40';
-        badge.textContent = `✓ Бекітілді (${c.name})`;
-      }
-
-      // Monitor bars
-      document.getElementById('monitor-daily-text').textContent = `${dailyTrades} / ${c.maxDaily}`;
-      document.getElementById('monitor-daily-bar').style.width = `${Math.min(100, (dailyTrades / c.maxDaily) * 100)}%`;
-
-      document.getElementById('monitor-weekly-text').textContent = `${weeklyTrades} / ${c.maxWeekly}`;
-      document.getElementById('monitor-weekly-bar').style.width = `${Math.min(100, (weeklyTrades / c.maxWeekly) * 100)}%`;
-
-      document.getElementById('monitor-sl-text').textContent = `${dailySlCount} / ${c.dailySlLimit} SL`;
-      document.getElementById('monitor-sl-bar').style.width = `${Math.min(100, (dailySlCount / c.dailySlLimit) * 100)}%`;
-
-      document.getElementById('trade-limit-counter').textContent = `${dailyTrades} / ${c.maxDaily} мәміле`;
-
-      document.getElementById('contract-summary-card').innerHTML = c.signed
-        ? `<strong>Серік-келісім:</strong> ${c.name} күніне ең көбі <strong>${c.maxDaily} мәміле</strong>, аптасына <strong>${c.maxWeekly} мәміле</strong> ашуға, 1 мәміледе <strong>$${c.riskPerTrade}</strong> тәуекелден аспауға және <strong>${c.dailySlLimit} SL</strong> болғанда тоқтауға серт берді.`
-        : `Әлі келісімшартқа қол қойылмаған. Өз-өзіңмен адал келісімге келу үшін сол жақтағы нысанды толтырып бекіт.`;
-
-      // Top Warning Alert Bar & Trade Guard Lock
-      const alertBar = document.getElementById('contract-alert-bar');
-      const addTradeBtn = document.getElementById('add-trade-btn');
-
-      const dailyLimitHit = dailyTrades >= c.maxDaily;
-      const weeklyLimitHit = weeklyTrades >= c.maxWeekly;
-      const slLimitHit = dailySlCount >= c.dailySlLimit;
-      const lowEnergyHit = log.mood <= 4 || !log.sleepOk;
-
-      if (slLimitHit || dailyLimitHit || weeklyLimitHit) {
-        alertBar.innerHTML = `
-          <div class="rounded-2xl bg-rose-950/90 border border-rose-500/60 px-4 py-3 flex items-center justify-between gap-3 text-xs text-rose-100 shadow-lg">
-            <div>
-              <strong class="font-display text-rose-300 uppercase">🛑 КЕЛІСІМШАРТ ШЕГІНЕ ЖЕТТІҢ!</strong>
-              <span class="block sm:inline sm:ml-2">
-                ${slLimitHit ? `Бүгінгі SL шегі (${dailySlCount}/${c.dailySlLimit}) толды.` : ''}
-                ${dailyLimitHit ? `Күндік мәміле лимиті (${dailyTrades}/${c.maxDaily}) аяқталды.` : ''}
-                ${weeklyLimitHit ? `Апталық мәміле лимиті (${weeklyTrades}/${c.maxWeekly}) толды.` : ''}
-                Уәдеңді бұзба — терминалды жауып, демал!
-              </span>
-            </div>
-            <button onclick="triggerStopKran()" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold shrink-0">Тыныс алу</button>
-          </div>
-        `;
-        addTradeBtn.disabled = true;
-        addTradeBtn.className = 'w-full py-2 rounded-xl bg-rose-900/70 text-rose-300 border border-rose-500/40 font-display font-bold text-xs cursor-not-allowed';
-        addTradeBtn.textContent = '🔒 Лимит толды — Бүгінге сауда тоқтатылды';
-      } else if (lowEnergyHit) {
-        alertBar.innerHTML = `
-          <div class="rounded-2xl bg-amber-950/85 border border-amber-500/50 px-4 py-2.5 text-xs text-amber-100 flex items-center justify-between gap-2">
-            <span>⚠️ <strong>Энергия ескертуі:</strong> Ішкі күйің (${log.mood}/10) немесе ұйқың толық емес. Асығыс мәміле ашпауға кеңес беріледі.</span>
-            <button onclick="switchTab('meditation')" class="px-2.5 py-1 rounded-lg bg-gold-500 text-navy-950 font-bold shrink-0">Медитация</button>
-          </div>
-        `;
-        addTradeBtn.disabled = false;
-        addTradeBtn.className = 'w-full py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-display font-bold text-xs transition shadow';
-        addTradeBtn.textContent = '+ Мәмілені тіркеу';
-      } else {
-        alertBar.innerHTML = '';
-        addTradeBtn.disabled = false;
-        addTradeBtn.className = 'w-full py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-display font-bold text-xs transition shadow';
-        addTradeBtn.textContent = '+ Мәмілені тіркеу';
-      }
-    }
-
-    function addTradeLog(e) {
-      e.preventDefault();
-      const log = getDayLog();
-      const c = appState.contract;
-      if (log.trades.length >= c.maxDaily) {
-        showToast('🛑 Күндік мәміле лимиті толды!', 'error');
-        return;
-      }
-      const pair = document.getElementById('trade-pair').value.trim().toUpperCase();
-      const dir = document.getElementById('trade-dir').value;
-      const risk = parseFloat(document.getElementById('trade-risk').value);
-      const result = document.getElementById('trade-result').value;
-      const pnl = parseFloat(document.getElementById('trade-pnl').value);
-      const disciplined = document.getElementById('trade-disciplined').checked;
-
-      if (risk > c.riskPerTrade) {
-        showToast(`⚠️ Ескерту: Тәуекел ($${risk}) келісімшарт шегінен ($${c.riskPerTrade}) асты!`, 'error');
-      }
-
-      log.trades.push({
-        id: Date.now(),
-        date: currentDate,
-        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        pair,
-        dir,
-        lot: '0.03',
-        risk,
-        result,
-        pnl,
-        stateScore: log.mood || 7,
-        disciplined,
-        note: ''
-      });
-
-      if (disciplined) appState.xp += 25;
-      else appState.xp += 5;
-      saveState();
-      e.target.reset();
-      document.getElementById('trade-disciplined').checked = true;
-      renderAll();
-      showToast(disciplined ? '📒 Мәміле журналға тіркелді! +25 XP' : '📒 Адал тіркеу үшін +5 XP берілді');
-    }
-
-    function renderTodayTrades() {
-      const log = getDayLog();
-      const list = document.getElementById('today-trades-list');
-      if (!log.trades.length) {
-        list.innerHTML = `<div class="text-[11px] text-slate-400 text-center py-2">Бүгін әлі мәміле тіркелмеді.</div>`;
-        return;
-      }
-      list.innerHTML = log.trades.map(t => {
-        const resColor = t.result === 'TP' ? 'text-emerald-400' : t.result === 'SL' ? 'text-rose-400' : 'text-slate-300';
         return `
-          <div class="flex items-center justify-between bg-navy-900/90 px-2.5 py-1.5 rounded-lg border border-white/10 text-[11px]">
-            <div>
-              <span class="font-bold text-white">${t.pair}</span>
-              <span class="text-slate-400 ml-1">${t.dir} • $${t.risk}</span>
+          <div class="card">
+            <div class="card-top">
+              <h3>${l.title}</h3>
+              <span class="pill">${l.tasks.length} тапсырма</span>
             </div>
-            <div class="flex items-center gap-2">
-              <span class="font-bold ${resColor}">${t.result} (${t.pnl >= 0 ? '+' : ''}${t.pnl}$)</span>
-              <span title="${t.disciplined ? 'Тәртіп сақталды' : 'Эмоция болды'}">${t.disciplined ? '✅' : '⚠️'}</span>
-            </div>
+            ${videoHtml}
+            <div style="display:flex; flex-direction:column; gap:8px;">${tasksHtml}</div>
           </div>
         `;
-      }).join('');
+      }).join("");
     }
 
-    // ==================== TRADER'S JOURNAL MODULE ====================
-    function getAllJournalTrades() {
-      const all = [];
-      Object.entries(appState.dailyLogs).forEach(([dateStr, log]) => {
-        if (Array.isArray(log.trades)) {
-          log.trades.forEach(t => {
-            all.push({
-              ...t,
-              date: t.date || dateStr
-            });
-          });
-        }
-      });
-      return all.sort((a, b) => {
-        const keyA = `${a.date} ${a.time || '00:00'}`;
-        const keyB = `${b.date} ${b.time || '00:00'}`;
-        return keyB.localeCompare(keyA) || (b.id - a.id);
-      });
-    }
-
-    function setJournalDirection(dir) {
-      document.getElementById('jf-dir').value = dir;
-      const buyBtn = document.getElementById('jf-dir-buy');
-      const sellBtn = document.getElementById('jf-dir-sell');
-      if (dir === 'Buy') {
-        buyBtn.className = 'py-2 rounded-xl font-display font-bold text-xs bg-emerald-500 text-navy-950 border border-emerald-400 transition';
-        sellBtn.className = 'py-2 rounded-xl font-display font-bold text-xs bg-navy-950 text-slate-300 border border-white/15 hover:border-rose-400 transition';
-      } else {
-        sellBtn.className = 'py-2 rounded-xl font-display font-bold text-xs bg-rose-500 text-white border border-rose-400 transition';
-        buyBtn.className = 'py-2 rounded-xl font-display font-bold text-xs bg-navy-950 text-slate-300 border border-white/15 hover:border-emerald-400 transition';
-      }
-    }
-
-    function setJournalResult(res) {
-      document.getElementById('jf-result').value = res;
-      const tpBtn = document.getElementById('jf-res-tp');
-      const slBtn = document.getElementById('jf-res-sl');
-      const beBtn = document.getElementById('jf-res-be');
-      const pnlInput = document.getElementById('jf-pnl');
-      const riskVal = Math.abs(parseFloat(document.getElementById('jf-risk').value) || 0);
-
-      tpBtn.className = 'py-2 rounded-xl font-display font-bold text-xs bg-navy-950 text-slate-300 border border-white/15 transition';
-      slBtn.className = 'py-2 rounded-xl font-display font-bold text-xs bg-navy-950 text-slate-300 border border-white/15 transition';
-      beBtn.className = 'py-2 rounded-xl font-display font-bold text-xs bg-navy-950 text-slate-300 border border-white/15 transition';
-
-      if (res === 'TP') {
-        tpBtn.className = 'py-2 rounded-xl font-display font-bold text-xs bg-emerald-500/25 text-emerald-300 border border-emerald-400 transition';
-        if (pnlInput.value && parseFloat(pnlInput.value) < 0) {
-          pnlInput.value = Math.abs(parseFloat(pnlInput.value));
-        }
-      } else if (res === 'SL') {
-        slBtn.className = 'py-2 rounded-xl font-display font-bold text-xs bg-rose-500/25 text-rose-300 border border-rose-400 transition';
-        if (pnlInput.value && parseFloat(pnlInput.value) > 0) {
-          pnlInput.value = -Math.abs(parseFloat(pnlInput.value));
-        } else if (!pnlInput.value && riskVal > 0) {
-          pnlInput.value = -riskVal;
-        }
-      } else {
-        beBtn.className = 'py-2 rounded-xl font-display font-bold text-xs bg-slate-500/25 text-slate-200 border border-slate-400 transition';
-        pnlInput.value = 0;
-      }
-    }
-
-    function setJournalRule(val) {
-      document.getElementById('jf-rule').value = val;
-      const yesBtn = document.getElementById('jf-rule-yes');
-      const noBtn = document.getElementById('jf-rule-no');
-      const submitBtn = document.getElementById('jf-submit-btn');
-
-      if (val === 'yes') {
-        yesBtn.className = 'py-2 px-2 rounded-xl text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400 transition';
-        noBtn.className = 'py-2 px-2 rounded-xl text-[11px] font-bold bg-navy-900 text-slate-400 border border-white/15 transition';
-        submitBtn.textContent = '📒 Мәмілені журналға тіркеу (+25 XP)';
-      } else {
-        noBtn.className = 'py-2 px-2 rounded-xl text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-400 transition';
-        yesBtn.className = 'py-2 px-2 rounded-xl text-[11px] font-bold bg-navy-900 text-slate-400 border border-white/15 transition';
-        submitBtn.textContent = '📒 Адал тіркеу және сабақ алу (+5 XP)';
-      }
-    }
-
-    function submitFullJournalTrade(e) {
-      e.preventDefault();
-      const dateStr = document.getElementById('jf-date').value || currentDate;
-      const timeStr = document.getElementById('jf-time').value || '12:00';
-      const pair = document.getElementById('jf-pair').value.trim().toUpperCase();
-      const dir = document.getElementById('jf-dir').value;
-      const lot = document.getElementById('jf-lot').value.trim() || '0.01';
-      const risk = Math.abs(parseFloat(document.getElementById('jf-risk').value) || 0);
-      const result = document.getElementById('jf-result').value;
-      let pnl = parseFloat(document.getElementById('jf-pnl').value) || 0;
-
-      if (result === 'SL' && pnl > 0) pnl = -pnl;
-      if (result === 'TP' && pnl < 0) pnl = Math.abs(pnl);
-
-      const stateScore = parseInt(document.getElementById('jf-state').value, 10) || 7;
-      const disciplined = document.getElementById('jf-rule').value === 'yes';
-      const note = document.getElementById('jf-note').value.trim();
-
-      const targetLog = getDayLog(dateStr);
-      const c = appState.contract;
-
-      if (targetLog.trades.length >= c.maxDaily) {
-        showToast(`⚠️ Ескерту: ${dateStr} күніне арналған лимит (${c.maxDaily} мәміле) асып кетті!`, 'error');
-      }
-      if (risk > c.riskPerTrade) {
-        showToast(`⚠️ Тәуекел ($${risk}) келісімшарт шегінен ($${c.riskPerTrade}) жоғары!`, 'error');
-      }
-
-      targetLog.trades.push({
-        id: Date.now(),
-        date: dateStr,
-        time: timeStr,
-        pair,
-        dir,
-        lot,
-        risk,
-        result,
-        pnl,
-        stateScore,
-        disciplined,
-        note
-      });
-
-      if (disciplined) {
-        appState.xp += 25;
-        showToast('🏆 Тәртіппен жасалған мәміле журналға жазылды! +25 XP');
-      } else {
-        appState.xp += 5;
-        showToast('📝 Қателікті адал тіркегенің үшін +5 XP! Стоп-кран ережесін еске ал.');
-      }
-
+    window.toggleTask = function(lIdx, tIdx) {
+      if (!state.lessons[lIdx].done) state.lessons[lIdx].done = [];
+      state.lessons[lIdx].done[tIdx] = !state.lessons[lIdx].done[tIdx];
       saveState();
-      document.getElementById('jf-pair').value = '';
-      document.getElementById('jf-pnl').value = '';
-      document.getElementById('jf-note').value = '';
-      renderAll();
+    };
+
+    // Медитация және дауыс
+    let currentMed = state.meditations[0] || null;
+    let timerInterval = null;
+    let remainingSec = 0;
+
+    function selectMed(id) {
+      const m = state.meditations.find(x => x.id === id);
+      if (!m) return;
+      currentMed = m;
+      document.getElementById("activeMedTitle").textContent = m.title;
+      document.getElementById("activeMedFocus").textContent = m.focus;
+      document.getElementById("activeMedDuration").textContent = `${m.duration} мин`;
+      document.getElementById("activeMedScript").textContent = m.script || "Дауыстық мәтін көрсетілмеген.";
+      const player = document.getElementById("audioPlayer");
+      player.src = m.audioUrl || "";
+      remainingSec = (Number(m.duration) || 5) * 60;
+      updateTimerText();
     }
 
-    function deleteJournalTrade(dateStr, tradeId) {
-      const log = getDayLog(dateStr);
-      log.trades = log.trades.filter(t => t.id !== tradeId);
-      saveState();
-      renderAll();
-      showToast('🗑️ Мәміле журналдан өшірілді');
+    function updateTimerText() {
+      const m = String(Math.floor(remainingSec / 60)).padStart(2, "0");
+      const s = String(remainingSec % 60).padStart(2, "0");
+      document.getElementById("timerDisplay").textContent = `Таймер: ${m}:${s}`;
     }
 
-    function saveJournalReflection() {
-      const log = getDayLog(currentDate);
-      const text = document.getElementById('j-daily-reflection').value.trim();
-      log.eveningNote = text;
-      saveState();
-      renderAll();
-      showToast('💾 Күн соңындағы қорытынды ой сақталды!');
+    function speakText(text) {
+      if (!("speechSynthesis" in window) || !text) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "kk-KZ";
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
     }
 
-    function setJournalFilter(filterKey) {
-      journalFilter = filterKey;
-      document.querySelectorAll('.j-filter-btn').forEach(btn => {
-        if (btn.dataset.filter === filterKey) {
-          btn.className = 'j-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-gold-500 text-navy-950';
+    document.getElementById("playBtn").addEventListener("click", () => {
+      if (!currentMed) return;
+      const player = document.getElementById("audioPlayer");
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (remainingSec > 0) {
+          remainingSec--;
+          updateTimerText();
         } else {
-          btn.className = 'j-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-navy-900 text-slate-300 border border-white/10';
-        }
-      });
-      renderJournalEntries();
-    }
-
-    function renderJournalSection() {
-      const allTrades = getAllJournalTrades();
-      const todayLog = getDayLog(currentDate);
-      const c = appState.contract;
-
-      // Sync date & time defaults in form
-      const jfDate = document.getElementById('jf-date');
-      if (jfDate && !jfDate.value) jfDate.value = currentDate;
-      const jfTime = document.getElementById('jf-time');
-      if (jfTime && !jfTime.value) {
-        const now = new Date();
-        jfTime.value = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-      }
-
-      document.getElementById('j-reflection-date-label').textContent = currentDate;
-      document.getElementById('j-daily-reflection').value = todayLog.eveningNote || '';
-
-      // KPI Summary Calculations
-      const total = allTrades.length;
-      const tpCount = allTrades.filter(t => t.result === 'TP').length;
-      const slCount = allTrades.filter(t => t.result === 'SL').length;
-      const beCount = allTrades.filter(t => t.result === 'BE').length;
-      const netPnl = allTrades.reduce((acc, t) => acc + (parseFloat(t.pnl) || 0), 0);
-      const winrate = total > 0 ? Math.round((tpCount / total) * 100) : 0;
-      const disciplinedCount = allTrades.filter(t => t.disciplined).length;
-      const disciplineIdx = total > 0 ? Math.round((disciplinedCount / total) * 100) : 100;
-
-      document.getElementById('j-stat-total').textContent = total;
-      document.getElementById('j-stat-tp-sl').textContent = `${tpCount} TP • ${slCount} SL • ${beCount} BE`;
-
-      const pnlEl = document.getElementById('j-stat-pnl');
-      pnlEl.textContent = `${netPnl >= 0 ? '+' : '-'}$${Math.abs(netPnl).toFixed(2)}`;
-      pnlEl.className = `text-2xl font-display font-extrabold mt-1 ${netPnl >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
-
-      document.getElementById('j-stat-winrate').textContent = `${winrate}%`;
-      document.getElementById('j-stat-discipline').textContent = `${disciplineIdx}%`;
-
-      // Contract Guard Banner inside Journal
-      const dailyTradesCount = todayLog.trades.length;
-      const dailySlCount = todayLog.trades.filter(t => t.result === 'SL').length;
-      document.getElementById('j-form-limit-badge').textContent = `Бүгінгі мәміле: ${dailyTradesCount} / ${c.maxDaily}`;
-
-      const jBanner = document.getElementById('journal-contract-banner');
-      if (dailyTradesCount >= c.maxDaily || dailySlCount >= c.dailySlLimit) {
-        jBanner.innerHTML = `
-          <div class="rounded-2xl bg-gradient-to-r from-rose-950 via-rose-900/90 to-navy-900 border border-rose-500/60 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg">
-            <div class="text-xs text-rose-100">
-              <div class="font-display font-extrabold text-sm text-gold-400">🛑 СТОП-КРАН! КЕЛІСІМШАРТ ШЕГІ ОРЫНДАЛДЫ</div>
-              <p class="mt-1">Бүгінгі мәміле: <strong>${dailyTradesCount} / ${c.maxDaily}</strong> • Бүгінгі SL: <strong>${dailySlCount} / ${c.dailySlLimit}</strong>. Өз-өзіңе берген сертті бұзба — бүгінге нарықты жауып, қорытынды жаз!</p>
-            </div>
-            <button type="button" onclick="triggerStopKran()" class="px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 font-display font-bold text-xs shrink-0 transition">
-              🌬️ 4-4-4-4 Тыныс алу
-            </button>
-          </div>
-        `;
-      } else {
-        jBanner.innerHTML = `
-          <div class="rounded-2xl bg-navy-900/80 border border-gold-500/25 px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-300">
-            <span>📜 <strong>Келісімшарт бақылауы белсенді:</strong> Бүгінгі мәміле: <strong class="text-white">${dailyTradesCount} / ${c.maxDaily}</strong> • Күндік SL шегі: <strong class="text-white">${dailySlCount} / ${c.dailySlLimit}</strong> • 1 мәміле тәуекелі: <strong class="text-gold-400">$${c.riskPerTrade}</strong></span>
-            <span class="text-emerald-400 font-semibold">Тәртіп аймағындасың ✓</span>
-          </div>
-        `;
-      }
-
-      renderJournalEntries();
-    }
-
-    function renderJournalEntries() {
-      const allTrades = getAllJournalTrades();
-      const query = (document.getElementById('journal-search-input')?.value || '').trim().toLowerCase();
-
-      const filtered = allTrades.filter(t => {
-        if (journalFilter === 'today' && t.date !== currentDate) return false;
-        if (journalFilter === 'tp' && t.result !== 'TP') return false;
-        if (journalFilter === 'sl' && t.result !== 'SL') return false;
-        if (journalFilter === 'broken' && t.disciplined) return false;
-
-        if (query) {
-          const hay = `${t.pair} ${t.note || ''} ${t.date} ${t.dir}`.toLowerCase();
-          if (!hay.includes(query)) return false;
-        }
-        return true;
-      });
-
-      const tbody = document.getElementById('journal-desktop-tbody');
-      const mobileContainer = document.getElementById('journal-mobile-cards');
-
-      if (!filtered.length) {
-        const emptyHtml = `<div class="text-center py-8 text-xs text-slate-400">Бұл сүзгі бойынша мәміле табылмады. Жоғарыдағы нысан арқылы жаңа мәміле тіркеңіз.</div>`;
-        tbody.innerHTML = `<tr><td colspan="9">${emptyHtml}</td></tr>`;
-        mobileContainer.innerHTML = emptyHtml;
-        return;
-      }
-
-      // Desktop rows
-      tbody.innerHTML = filtered.map(t => {
-        const dirBadge = t.dir === 'Buy'
-          ? '<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">BUY</span>'
-          : '<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold">SELL</span>';
-        const resColor = t.result === 'TP' ? 'text-emerald-400' : t.result === 'SL' ? 'text-rose-400' : 'text-slate-300';
-        const pnlStr = `${t.pnl >= 0 ? '+' : '-'}$${Math.abs(parseFloat(t.pnl) || 0).toFixed(2)}`;
-        const ruleBadge = t.disciplined
-          ? '<span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-semibold">✅ Сақталды</span>'
-          : '<span class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30 font-semibold">⚠️ Бұзылды</span>';
-
-        return `
-          <tr class="hover:bg-navy-900/60 transition">
-            <td class="py-3 px-2 whitespace-nowrap font-mono text-[11px] text-slate-300">${t.date}<br><span class="text-slate-400">${t.time || ''}</span></td>
-            <td class="py-3 px-2 font-display font-bold text-white">${t.pair}</td>
-            <td class="py-3 px-2">${dirBadge}</td>
-            <td class="py-3 px-2 text-slate-300">${t.lot || '-'} / $${t.risk}</td>
-            <td class="py-3 px-2 font-display font-bold ${resColor}">${t.result} (${pnlStr})</td>
-            <td class="py-3 px-2 font-semibold text-gold-400">${t.stateScore || 7}/10</td>
-            <td class="py-3 px-2 whitespace-nowrap">${ruleBadge}</td>
-            <td class="py-3 px-2 max-w-xs text-slate-300 leading-snug">${t.note || '—'}</td>
-            <td class="py-3 px-2 text-right">
-              <button type="button" onclick="deleteJournalTrade('${t.date}', ${t.id})" class="text-slate-400 hover:text-rose-400 transition px-2 py-1" title="Өшіру">✕</button>
-            </td>
-          </tr>
-        `;
-      }).join('');
-
-      // Mobile cards
-      mobileContainer.innerHTML = filtered.map(t => {
-        const resColor = t.result === 'TP' ? 'text-emerald-400' : t.result === 'SL' ? 'text-rose-400' : 'text-slate-300';
-        const pnlStr = `${t.pnl >= 0 ? '+' : '-'}$${Math.abs(parseFloat(t.pnl) || 0).toFixed(2)}`;
-        return `
-          <div class="rounded-xl bg-navy-950/90 border border-white/10 p-3.5 space-y-2 text-xs">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <span class="font-display font-extrabold text-white text-sm">${t.pair}</span>
-                <span class="px-2 py-0.5 rounded text-[10px] font-bold ${t.dir === 'Buy' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">${t.dir.toUpperCase()}</span>
-                <span class="text-[11px] text-slate-400 font-mono">${t.date} ${t.time || ''}</span>
-              </div>
-              <button type="button" onclick="deleteJournalTrade('${t.date}', ${t.id})" class="text-slate-400 hover:text-rose-400 px-1.5">✕</button>
-            </div>
-            <div class="flex items-center justify-between bg-navy-900/70 px-3 py-2 rounded-lg">
-              <span>Лот: <strong>${t.lot || '-'}</strong> • Тәуекел: <strong>$${t.risk}</strong></span>
-              <span class="font-display font-extrabold ${resColor}">${t.result} (${pnlStr})</span>
-            </div>
-            <div class="flex items-center justify-between text-[11px]">
-              <span class="text-gold-400 font-semibold">VQ/EQ күй: ${t.stateScore || 7}/10</span>
-              <span class="${t.disciplined ? 'text-emerald-400' : 'text-rose-400'} font-semibold">${t.disciplined ? '✅ Ереже сақталды' : '⚠️ Эмоция болды'}</span>
-            </div>
-            ${t.note ? `<p class="text-[11px] text-slate-300 bg-navy-900/40 p-2 rounded-lg border border-white/5">${t.note}</p>` : ''}
-          </div>
-        `;
-      }).join('');
-    }
-
-    function exportJournalCSV() {
-      const allTrades = getAllJournalTrades();
-      if (!allTrades.length) {
-        showToast('Жүктеу үшін журналда кемінде 1 мәміле болуы керек', 'error');
-        return;
-      }
-      const headers = ['Күні', 'Уақыты', 'Актив', 'Бағыты', 'Лот', 'Тәуекел ($)', 'Нәтиже', 'PnL ($)', 'VQ/EQ Күй (1-10)', 'Тәртіп сақталды', 'Талдау / Сабақ'];
-      const rows = allTrades.map(t => [
-        t.date,
-        t.time || '',
-        t.pair,
-        t.dir,
-        t.lot || '',
-        t.risk,
-        t.result,
-        t.pnl,
-        t.stateScore || 7,
-        t.disciplined ? 'Иә' : 'Жоқ',
-        `"${(t.note || '').replace(/"/g, '""')}"`
-      ]);
-
-      const csvContent = '\uFEFF' + [headers.join(';'), ...rows.map(r => r.join(';'))].join('\n');
-      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `treider_zhurnaly_${currentDate}.csv`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('📥 Трейдер журналы CSV (Excel) форматында жүктелді!');
-    }
-
-    // ==================== MEDITATION & BREATHING TIMERS ====================
-    // Web Audio Chime (no external URLs)
-    function playChime(freq = 528) {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AudioCtx();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, ctx.currentTime);
-        gain.gain.setValueAtTime(0.001, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + 0.08);
-        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.6);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 1.65);
-      } catch (e) {}
-    }
-
-    // 4-4-4-4 Box Breathing
-    let boxInterval = null;
-    const BOX_PHASES = ['Тыныс ал', 'Демді ұста', 'Баяу шығар', 'Кідір'];
-
-    function startBoxBreathing() {
-      stopBoxBreathing();
-      let phaseIdx = 0;
-      let sec = 4;
-      let cycle = 1;
-      const maxCycles = 4;
-      const ring = document.getElementById('box-breath-ring');
-      const phaseEl = document.getElementById('box-breath-phase');
-      const countEl = document.getElementById('box-breath-count');
-      const cycleEl = document.getElementById('box-breath-cycle');
-
-      function updateBoxUI() {
-        phaseEl.textContent = BOX_PHASES[phaseIdx];
-        countEl.textContent = sec;
-        cycleEl.textContent = `Цикл: ${cycle} / ${maxCycles}`;
-        if (phaseIdx === 0) ring.style.transform = 'scale(1.22)';
-        else if (phaseIdx === 2) ring.style.transform = 'scale(0.92)';
-      }
-
-      playChime(432);
-      updateBoxUI();
-
-      boxInterval = setInterval(() => {
-        sec--;
-        if (sec < 1) {
-          sec = 4;
-          phaseIdx++;
-          if (phaseIdx >= 4) {
-            phaseIdx = 0;
-            cycle++;
-            if (cycle > maxCycles) {
-              stopBoxBreathing();
-              phaseEl.textContent = 'Аяқталды ✓';
-              appState.xp += 15;
-              saveState();
-              renderAll();
-              playChime(528);
-              showToast('🌬️ 4-4-4-4 Шаршы тыныс алу аяқталды! +15 XP');
-              return;
-            }
-          }
-          playChime(432);
-        }
-        updateBoxUI();
-      }, 1000);
-    }
-
-    function stopBoxBreathing() {
-      if (boxInterval) clearInterval(boxInterval);
-      boxInterval = null;
-      const ring = document.getElementById('box-breath-ring');
-      if (ring) ring.style.transform = 'scale(1)';
-    }
-
-    function triggerStopKran() {
-      switchTab('meditation');
-      startBoxBreathing();
-      showToast('🛑 СТОП-КРАН іске қосылды! 4-4-4-4 тынысын жаса.');
-    }
-
-    // Sadhguru Miracle Mind Inspired Meditation Timer
-    let mindTotalSeconds = 7 * 60;
-    let mindRemaining = mindTotalSeconds;
-    let mindInterval = null;
-    let mindRunning = false;
-
-    function formatMMSS(totalSec) {
-      const m = String(Math.floor(totalSec / 60)).padStart(2, '0');
-      const s = String(totalSec % 60).padStart(2, '0');
-      return `${m}:${s}`;
-    }
-
-    function setMindDuration(mins) {
-      if (mindRunning) toggleMindMeditation();
-      mindTotalSeconds = mins * 60;
-      mindRemaining = mindTotalSeconds;
-      document.getElementById('mind-timer-display').textContent = formatMMSS(mindRemaining);
-      document.querySelectorAll('.mind-dur-btn').forEach(btn => {
-        if (btn.textContent.startsWith(String(mins))) {
-          btn.className = 'mind-dur-btn px-3 py-1 rounded-lg text-xs font-bold bg-gold-500/25 border border-gold-500 text-gold-400';
-        } else {
-          btn.className = 'mind-dur-btn px-3 py-1 rounded-lg text-xs font-semibold bg-navy-900 border border-white/15 text-slate-300';
-        }
-      });
-    }
-
-    function toggleMindMeditation() {
-      const btn = document.getElementById('mind-start-btn');
-      const aura = document.getElementById('mind-orb-aura');
-      const mantra = document.getElementById('mind-mantra-text');
-
-      if (mindRunning) {
-        clearInterval(mindInterval);
-        mindRunning = false;
-        btn.textContent = '▶ Жалғастыру';
-        aura.classList.remove('aura-pulse');
-        return;
-      }
-
-      mindRunning = true;
-      btn.textContent = '⏸ Кідірту';
-      aura.classList.add('aura-pulse');
-      playChime(528);
-
-      mindInterval = setInterval(() => {
-        mindRemaining--;
-        document.getElementById('mind-timer-display').textContent = formatMMSS(Math.max(0, mindRemaining));
-        // Alternate gentle awareness phrase every 6 seconds
-        mantra.textContent = Math.floor(mindRemaining / 6) % 2 === 0
-          ? '«Мен дене емеспін...»'
-          : '«Мен тіпті ақыл да емеспін...»';
-
-        if (mindRemaining <= 0) {
-          clearInterval(mindInterval);
-          mindRunning = false;
-          btn.textContent = '🧘 Медитацияны бастау';
-          aura.classList.remove('aura-pulse');
-          mindRemaining = mindTotalSeconds;
-          appState.xp += 30;
-          saveState();
-          renderAll();
-          playChime(639);
-          showToast('🧘 Сана медитациясы аяқталды! +30 XP');
+          clearInterval(timerInterval);
         }
       }, 1000);
-    }
 
-    function resetMindMeditation() {
-      if (mindInterval) clearInterval(mindInterval);
-      mindRunning = false;
-      mindRemaining = mindTotalSeconds;
-      document.getElementById('mind-timer-display').textContent = formatMMSS(mindRemaining);
-      document.getElementById('mind-start-btn').textContent = '🧘 Медитацияны бастау';
-      document.getElementById('mind-orb-aura').classList.remove('aura-pulse');
-    }
+      if (currentMed.audioUrl) {
+        player.play().catch(() => speakText(currentMed.script));
+      } else {
+        speakText(currentMed.script);
+      }
+    });
 
-    function renderMeditationLibrary() {
-      const grid = document.getElementById('meditation-library-grid');
-      grid.innerHTML = appState.meditations.map(m => `
-        <div class="bg-navy-950/80 rounded-xl p-4 border border-white/10 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-1.5">
-              <span class="text-[11px] font-bold text-gold-400">${m.duration}</span>
-              <span class="text-xs text-slate-400">🧘</span>
-            </div>
-            <h4 class="text-sm font-display font-bold text-white mb-1">${m.title}</h4>
-            <p class="text-xs text-slate-300 leading-relaxed">${m.desc}</p>
+    document.getElementById("stopBtn").addEventListener("click", () => {
+      const player = document.getElementById("audioPlayer");
+      player.pause();
+      player.currentTime = 0;
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      clearInterval(timerInterval);
+    });
+
+    function renderMeditations() {
+      const box = document.getElementById("meditationList");
+      box.innerHTML = state.meditations.map(m => `
+        <div class="card">
+          <div class="card-top">
+            <h3>${m.title}</h3>
+            <span class="pill">${m.duration} мин</span>
           </div>
-          <button onclick="startBoxBreathing()" class="mt-3 w-full py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 text-gold-400 text-xs font-semibold transition">
-            Практиканы орындау
-          </button>
+          <p class="muted">${m.focus}</p>
+          <p class="muted">${m.audioUrl ? "🎧 Аудио файл/сілтеме тіркелген" : "🗣 Дауыстық жетек (TTS)"}</p>
+          <button class="btn" onclick="selectAndPlay('${m.id}')">Тыңдау</button>
         </div>
-      `).join('');
+      `).join("");
+      if (currentMed) selectMed(currentMed.id);
     }
 
-    // ==================== EVENING REVIEW, BONUS BOOKS & CALCULATOR ====================
-    function completeEveningReview() {
-      const log = getDayLog();
-      log.eveningNote = document.getElementById('evening-note').value.trim();
-      if (!log.reviewed) {
-        log.reviewed = true;
-        appState.xp += 50;
-        appState.streak += 1;
-        showToast('🌟 Кешкі қорытынды сақталды! +50 XP бонус берілді!');
-      } else {
-        showToast('✅ Кешкі жазба жаңартылды!');
-      }
-      saveState();
-      renderAll();
-    }
+    window.selectAndPlay = function(id) {
+      selectMed(id);
+      document.getElementById("playBtn").click();
+    };
 
-    function renderBonusBooks() {
-      const list = document.getElementById('bonus-books-list');
-      let unlockedCount = 0;
+    // Тыныс алу
+    let breathTimer = null;
+    let activeBreath = state.breathing[0] || { title: "4-4-4-4", inhale: 4, hold: 4, exhale: 4, cycles: 5 };
 
-      list.innerHTML = appState.bonusBooks.map(book => {
-        const unlocked = appState.xp >= book.minXp;
-        if (unlocked) unlockedCount++;
-        return `
-          <div class="rounded-xl p-3.5 border ${unlocked ? 'bg-navy-950/90 border-gold-500/40' : 'bg-navy-950/40 border-white/10 opacity-75'} flex items-center justify-between gap-3">
-            <div>
-              <div class="flex items-center gap-2">
-                <span class="text-sm">${unlocked ? '📖' : '🔒'}</span>
-                <h4 class="text-xs sm:text-sm font-display font-bold text-white">${book.title}</h4>
-              </div>
-              <p class="text-[11px] text-slate-400 mt-0.5">
-                ${unlocked ? 'Ашық — оқуға дайын' : `Ашу үшін ${book.minXp} XP қажет (қазір: ${appState.xp} XP)`}
-              </p>
-            </div>
-            <button ${unlocked ? '' : 'disabled'} onclick="openBookReader('${book.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold shrink-0 ${
-              unlocked ? 'bg-gold-500 hover:bg-gold-400 text-navy-950' : 'bg-navy-800 text-slate-500 cursor-not-allowed'
-            }">
-              ${unlocked ? 'Оқу' : 'Құлыптаулы'}
-            </button>
+    function renderBreathing() {
+      const box = document.getElementById("breathingList");
+      box.innerHTML = state.breathing.map((b, i) => `
+        <div class="card">
+          <div class="card-top">
+            <h3>${b.title}</h3>
+            <span class="pill">${b.cycles} цикл</span>
           </div>
-        `;
-      }).join('');
-
-      document.getElementById('unlocked-count-badge').textContent = `Ашылғаны: ${unlockedCount} / ${appState.bonusBooks.length}`;
+          <p class="muted">Алу: ${b.inhale}с · Ұстау: ${b.hold}с · Шығару: ${b.exhale}с</p>
+          <button class="btn secondary" onclick="chooseBreath(${i})">Таңдау</button>
+        </div>
+      `).join("");
     }
 
-    function openBookReader(bookId) {
-      const book = appState.bonusBooks.find(b => b.id === bookId);
-      if (!book) return;
-      document.getElementById('reader-book-title').textContent = book.title;
-      document.getElementById('reader-book-body').textContent = book.content;
-      document.getElementById('book-reader-modal').classList.remove('hidden');
-    }
+    window.chooseBreath = function(i) {
+      activeBreath = state.breathing[i];
+      document.getElementById("breathTitle").textContent = activeBreath.title;
+      document.getElementById("breathStatus").textContent = `${activeBreath.cycles} циклге дайын`;
+    };
 
-    function closeBookReader() {
-      document.getElementById('book-reader-modal').classList.add('hidden');
-    }
+    document.getElementById("startBreathBtn").addEventListener("click", () => {
+      clearTimeout(breathTimer);
+      const circle = document.getElementById("breathCircle");
+      const status = document.getElementById("breathStatus");
+      let cycle = 1;
 
-    function renderGrowthTable() {
-      const dep = parseFloat(document.getElementById('calc-deposit').value) || 100;
-      const tbody = document.getElementById('growth-calc-tbody');
-      let bal = dep;
-      let rows = '';
-      for (let w = 1; w <= 4; w++) {
-        const risk = +(bal * 0.09).toFixed(2);
-        const reward = +(risk * 4).toFixed(2);
-        const net = +((reward * 4) - (risk * 6)).toFixed(2);
-        const endBal = +(bal + net).toFixed(2);
-        rows += `
-          <tr>
-            <td class="py-2 pr-2 font-bold text-white">${w}-апта</td>
-            <td class="py-2 px-2">$${bal.toFixed(0)}</td>
-            <td class="py-2 px-2 text-amber-300">$${risk} / $${reward}</td>
-            <td class="py-2 px-2 text-emerald-400">+$${net}</td>
-            <td class="py-2 pl-2 text-right font-bold text-gold-400">$${endBal.toFixed(0)}</td>
-          </tr>
-        `;
-        bal = endBal;
+      function runCycle() {
+        if (cycle > activeBreath.cycles) {
+          circle.style.transform = "scale(1)";
+          circle.textContent = "Аяқталды";
+          status.textContent = "Тыныс алу жаттығуы сәтті аяқталды.";
+          return;
+        }
+        status.textContent = `Цикл ${cycle} / ${activeBreath.cycles}: Тыныс ал (${activeBreath.inhale}с)`;
+        circle.style.transform = "scale(1.22)";
+        circle.textContent = `Алу ${activeBreath.inhale}с`;
+
+        breathTimer = setTimeout(() => {
+          const runExhale = () => {
+            status.textContent = `Цикл ${cycle} / ${activeBreath.cycles}: Тыныс шығар (${activeBreath.exhale}с)`;
+            circle.style.transform = "scale(0.92)";
+            circle.textContent = `Шығару ${activeBreath.exhale}с`;
+
+            breathTimer = setTimeout(() => {
+              cycle++;
+              runCycle();
+            }, activeBreath.exhale * 1000);
+          };
+
+          if (activeBreath.hold > 0) {
+            circle.textContent = `Ұстау ${activeBreath.hold}с`;
+            status.textContent = `Цикл ${cycle} / ${activeBreath.cycles}: Тынысты ұста (${activeBreath.hold}с)`;
+            breathTimer = setTimeout(runExhale, activeBreath.hold * 1000);
+          } else {
+            runExhale();
+          }
+        }, activeBreath.inhale * 1000);
       }
-      tbody.innerHTML = rows;
-    }
-
-    // ==================== MENTOR STUDIO (ADD / EXPORT / IMPORT) ====================
-    function mentorAddTask(e) {
-      e.preventDefault();
-      const cat = document.getElementById('mentor-task-cat').value;
-      const text = document.getElementById('mentor-task-text').value.trim();
-      if (!text) return;
-      appState.tasks[cat].push({ id: 't_' + Date.now(), text });
-      saveState();
-      e.target.reset();
-      renderAll();
-      showToast('✅ Жаңа күнделікті микро-қадам қосылды!');
-    }
-
-    function mentorAddMeditation(e) {
-      e.preventDefault();
-      const title = document.getElementById('mentor-med-title').value.trim();
-      const duration = document.getElementById('mentor-med-dur').value.trim();
-      const desc = document.getElementById('mentor-med-desc').value.trim();
-      appState.meditations.push({ id: 'm_' + Date.now(), title, duration, desc });
-      saveState();
-      e.target.reset();
-      renderAll();
-      showToast('🧘 Жаңа медитация практикасы қосылды!');
-    }
-
-    function mentorAddBonusBook(e) {
-      e.preventDefault();
-      const title = document.getElementById('mentor-book-title').value.trim();
-      const minXp = parseInt(document.getElementById('mentor-book-xp').value, 10) || 0;
-      const content = document.getElementById('mentor-book-content').value.trim();
-      appState.bonusBooks.push({ id: 'b_' + Date.now(), title, minXp, content });
-      saveState();
-      e.target.reset();
-      renderAll();
-      showToast('📖 Жаңа бонус кітапша қосылды!');
-    }
-
-    function exportAppContent() {
-      const payload = {
-        brand: 'Miracle Trading Academy',
-        author: 'Жарық Толқын',
-        zenCards: appState.zenCards,
-        tasks: appState.tasks,
-        meditations: appState.meditations,
-        bonusBooks: appState.bonusBooks
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'treider_kody_update.json';
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('⬇ Контент JSON файлы жүктелді');
-    }
-
-    function importAppContent(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(evt) {
-        try {
-          const data = JSON.parse(evt.target.result);
-          if (data.zenCards) appState.zenCards = data.zenCards;
-          if (data.tasks) appState.tasks = data.tasks;
-          if (data.meditations) appState.meditations = data.meditations;
-          if (data.bonusBooks) appState.bonusBooks = data.bonusBooks;
-          saveState();
-          renderAll();
-          showToast('⬆ Жаңартылған контент сәтті жүктелді!');
-        } catch (err) {
-          showToast('Файл форматы дұрыс емес', 'error');
-        }
-      };
-      reader.readAsText(file);
-    }
-
-    // ==================== MASTER RENDER ====================
-    function renderAll() {
-      document.getElementById('header-xp').textContent = `${appState.xp} XP • ${appState.streak} күн`;
-      const log = getDayLog();
-      document.getElementById('evening-note').value = log.eveningNote || '';
-
-      renderMoodScale();
-      renderZenCard();
-      renderTasks();
-      renderScores();
-      renderContractAndAlerts();
-      renderTodayTrades();
-      renderJournalSection();
-      renderMeditationLibrary();
-      renderBonusBooks();
-      renderGrowthTable();
-    }
-
-    // Initialize Date Picker & App
-    window.addEventListener('DOMContentLoaded', () => {
-      const picker = document.getElementById('active-date-picker');
-      picker.value = currentDate;
-      picker.addEventListener('change', (e) => {
-        if (e.target.value) {
-          currentDate = e.target.value;
-          renderAll();
-        }
-      });
-      renderAll();
+      runCycle();
     });
+
+    document.getElementById("stopBreathBtn").addEventListener("click", () => {
+      clearTimeout(breathTimer);
+      document.getElementById("breathCircle").style.transform = "scale(1)";
+      document.getElementById("breathCircle").textContent = "Тоқтатылды";
+    });
+
+    // Техникалар
+    function renderTechniques() {
+      const box = document.getElementById("techniquesList");
+      box.innerHTML = state.techniques.map(t => `
+        <div class="card">
+          <h3>${t.title}</h3>
+          <p class="muted"><strong>Қолдану сәті:</strong> ${t.when}</p>
+          <p style="white-space:pre-line; font-size:13px; color:#d7e0ee;">${t.steps}</p>
+        </div>
+      `).join("");
+    }
+
+    // Тәлімгер бөлімі — Қосу әрекеттері
+    document.getElementById("addMedBtn").addEventListener("click", () => {
+      const title = document.getElementById("medTitle").value.trim();
+      const focus = document.getElementById("medFocus").value.trim() || "Трейдер тыныштығы";
+      const duration = Number(document.getElementById("medDuration").value) || 5;
+      const script = document.getElementById("medScript").value.trim();
+      const urlInput = document.getElementById("medAudioUrl").value.trim();
+      const file = document.getElementById("medAudioFile").files[0];
+
+      if (!title) return showToast("Медитация атауын жаз.");
+
+      const finishAdd = (audioUrl) => {
+        const item = { id: "m_" + Date.now(), title, focus, duration, audioUrl, script };
+        state.meditations.unshift(item);
+        saveState();
+        renderMeditations();
+        selectMed(item.id);
+        document.getElementById("medTitle").value = "";
+        document.getElementById("medScript").value = "";
+        document.getElementById("medAudioUrl").value = "";
+        document.getElementById("medAudioFile").value = "";
+        showToast("Медитация қосылды!");
+      };
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = () => finishAdd(reader.result);
+        reader.readAsDataURL(file);
+      } else {
+        finishAdd(urlInput);
+      }
+    });
+
+    document.getElementById("addTechBtn").addEventListener("click", () => {
+      const title = document.getElementById("techTitle").value.trim();
+      const when = document.getElementById("techWhen").value.trim() || "Қажет кезде";
+      const steps = document.getElementById("techSteps").value.trim();
+      if (!title || !steps) return showToast("Техника атауы мен қадамдарын толтыр.");
+      state.techniques.unshift({ id: "t_" + Date.now(), title, when, steps });
+      saveState();
+      renderTechniques();
+      document.getElementById("techTitle").value = "";
+      document.getElementById("techSteps").value = "";
+      showToast("Техника қосылды!");
+    });
+
+    document.getElementById("addBrBtn").addEventListener("click", () => {
+      const title = document.getElementById("brTitle").value.trim();
+      const inhale = Number(document.getElementById("brIn").value) || 4;
+      const hold = Number(document.getElementById("brHold").value) || 0;
+      const exhale = Number(document.getElementById("brOut").value) || 4;
+      const cycles = Number(document.getElementById("brCycles").value) || 5;
+      if (!title) return showToast("Тыныс жаттығуының атауын жаз.");
+      state.breathing.unshift({ id: "b_" + Date.now(), title, inhale, hold, exhale, cycles });
+      saveState();
+      renderBreathing();
+      document.getElementById("brTitle").value = "";
+      showToast("Тыныс алу жаттығуы қосылды!");
+    });
+
+    document.getElementById("addLesBtn").addEventListener("click", () => {
+      const title = document.getElementById("lesTitle").value.trim();
+      const video = document.getElementById("lesVideo").value.trim();
+      const tasks = document.getElementById("lesTasks").value.split("\n").map(s => s.trim()).filter(Boolean);
+      if (!title) return showToast("Сабақ тақырыбын жаз.");
+      state.lessons.push({
+        id: "l_" + Date.now(),
+        title,
+        video,
+        tasks: tasks.length ? tasks : ["Сабақты қарап, негізгі ойды дәптерге түсір."],
+        done: []
+      });
+      saveState();
+      renderLessons();
+      document.getElementById("lesTitle").value = "";
+      document.getElementById("lesVideo").value = "";
+      document.getElementById("lesTasks").value = "";
+      showToast("Жаңа сабақ пен тапсырмалар қосылды!");
+    });
+
+    // Алғашқы рендер
+    renderLessons();
+    renderMeditations();
+    renderBreathing();
+    renderTechniques();
   </script>
 </body>
 </html>
